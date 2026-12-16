@@ -227,6 +227,9 @@
 
   /* ---------- Quote forms (contact page + home quick enquiry) ---------- */
   const EMAIL = "pairdesigns@gmail.com";
+  // WhatsApp link from the floating button (only present once a number is set in build.py)
+  const waFloat = document.querySelector(".wa-float");
+  const waLink = waFloat ? waFloat.getAttribute("href") : "";
   document.querySelectorAll("form[data-quote-form]").forEach(initForm);
 
   function initForm(form) {
@@ -351,7 +354,7 @@
       window.location.href = href;
       showStatus("warn", `${icon.warn}<div><strong>One more step: press Send in your email app.</strong> Your enquiry is written out and addressed to ${EMAIL}. It is not sent until you send that email.
         <div class="form-status__actions"><a class="btn btn--sm" href="${href}">Open the email again</a><button class="btn btn--sm btn--ghost" type="button" data-copy>Copy my enquiry</button></div>
-        <small>No email app on this device? Copy your enquiry and paste it into an email to <a href="mailto:${EMAIL}">${EMAIL}</a> from any email account.</small></div>`);
+        <small>No email app on this device? Copy your enquiry and paste it into an email to <a href="mailto:${EMAIL}">${EMAIL}</a> from any email account${waLink ? `, or paste it into a <a href="${waLink}" target="_blank" rel="noopener">WhatsApp message</a>` : ""}.</small></div>`);
       const copyBtn = status.querySelector("[data-copy]");
       copyBtn.addEventListener("click", async () => {
         const full = `To: ${EMAIL}\nSubject: Website enquiry: ${business}\n\n${text}`;

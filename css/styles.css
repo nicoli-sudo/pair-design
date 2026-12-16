@@ -1013,3 +1013,71 @@ a:has(> .mock) { text-decoration: none; display: block; }
 .credits-split { display: grid; gap: 1rem; }
 @media (min-width: 860px) { .credits-split { grid-template-columns: 1fr 1.4fr; align-items: start; } }
 .licence-text { margin-top: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-mono); font-size: .78rem; line-height: 1.65; color: var(--muted); background: var(--paper-2, var(--sand)); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; max-height: 22rem; overflow: auto; }
+
+/* Contact options: WhatsApp, phone and email (contact page, home contact, menu, footer) */
+.contact-way { min-height: 64px; transition: border-color var(--t), transform var(--t) var(--ease), background var(--t); }
+.contact-way > span:not(.icon-tile):not(.visually-hidden) { flex: 1; min-width: 0; }
+.contact-way:hover { transform: translateY(-1px); }
+.contact-way:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.contact-way em { display: block; font-style: normal; font-size: .85rem; color: var(--muted-dark); margin-top: .1rem; }
+.contact-way b { word-break: normal; overflow-wrap: anywhere; }
+.contact-way__go { width: 18px; height: 18px; flex: none; color: var(--muted-dark); transition: transform var(--t) var(--ease), color var(--t); }
+.contact-way:hover .contact-way__go { transform: translateX(3px); color: var(--accent); }
+.contact-way--whatsapp { border-color: #2f5a3f; }
+.contact-way--whatsapp .icon-tile { background: #25d366; color: #0b2b17; }
+.contact-way--whatsapp:hover { border-color: #25d366; }
+.contact-card .contact-card__title { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); margin-top: .9rem; color: var(--paper); }
+.contact-card > p { margin-top: .7rem; }
+.contact-card .contact-ways { margin-top: 1.4rem; }
+
+/* Mobile menu: one-tap contact row */
+.nav-panel__contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.nav-panel__contact a { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 48px; border-radius: 14px; border: 1px solid var(--line); text-decoration: none; font-weight: 500; font-size: .95rem; color: var(--ink); }
+.nav-panel__contact a:hover { border-color: var(--ink); }
+.nav-panel__contact svg { width: 18px; height: 18px; }
+.nav-panel__contact a:first-child svg { color: #1faa53; }
+
+/* Footer contact links with icons */
+.footer-contact { display: inline-flex; align-items: center; gap: .55rem; }
+.footer-contact svg { width: 17px; height: 17px; flex: none; color: var(--muted-dark); }
+.footer-contact:hover svg { color: var(--accent); }
+
+/* WhatsApp floating button */
+.wa-float { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); border: 1px solid rgba(255, 255, 255, .08); transition: transform var(--t) var(--ease), box-shadow var(--t); }
+.wa-float:hover { transform: translateY(-2px); }
+.wa-float:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wa-float svg { width: 24px; height: 24px; color: #25d366; }
+[data-theme="dark"] .wa-float { --ink: #221f1a; --paper: #f3f0e9; border-color: #3a352d; }
+@media (max-width: 599px) {
+  .wa-float { width: 56px; height: 56px; padding: 0; justify-content: center; }
+  .wa-float__label { display: none; }
+}
+@media print { .wa-float { display: none; } }
+/* Keep the last lines of the footer clear of the floating button */
+.site-footer { padding-bottom: calc(var(--footer-pad, 2rem) + 72px); }
+/* Phones and tablets: the three ways to reach us come first, then the form, then the rest */
+@media (max-width: 979px) {
+  .contact-aside { display: contents; }
+  .contact-grid > .form-card { order: 1; }
+  .contact-aside > :not(.contact-card) { order: 2; }
+}
+.glance__media { display: block; text-decoration: none; color: inherit; }
+.glance h3 a { color: inherit; text-decoration: none; }
+.glance h3 a:hover { text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 4px; }
+/* Who we work with: two columns on phones, so the list doesn't run eight rows deep */
+@media (max-width: 559px) {
+  .serve__list { grid-template-columns: 1fr 1fr; }
+  .serve__list li { flex-direction: column; align-items: flex-start; gap: .45rem; padding: .8rem .85rem; font-size: .88rem; line-height: 1.3; }
+}
+.contact-way b { overflow-wrap: normal; word-break: normal; }
+@media (max-width: 419px) {
+  .contact-way { gap: .8rem; padding: .9rem .9rem; }
+  .contact-way b { font-size: 1rem; }
+  .contact-way__go { display: none; }
+  .contact-card { padding-inline: 1.1rem; }
+}
+/* Touch targets: device switch on Our Work */
+button[data-device] { min-height: 44px; }
+/* Hero badge stays on one line on phones */
+@media (max-width: 419px) { .hero__badge { font-size: .76rem; } }
+@media (min-width: 370px) and (max-width: 419px) { .hero__badge { white-space: nowrap; } }
