@@ -1097,3 +1097,9 @@ button[data-device] { min-height: 44px; }
   .kit__inner { grid-template-columns: 1fr; justify-items: center; gap: .8rem; text-align: center; }
   .kit__meta { justify-content: center; }
 }
+
+/* Nav: keep labels on one line ("Our Templates" is longer); tighten spacing on small laptops */
+.nav__link, .logo__word { white-space: nowrap; }
+@media (min-width: 960px) and (max-width: 1099px) {
+  .nav__link { padding: .55rem .62rem; font-size: .9rem; }
+}
