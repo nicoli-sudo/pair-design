@@ -1103,3 +1103,24 @@ button[data-device] { min-height: 44px; }
 @media (min-width: 960px) and (max-width: 1099px) {
   .nav__link { padding: .55rem .62rem; font-size: .9rem; }
 }
+
+/* "What we can include": previous / next arrows */
+.kit__arrow { appearance: none; width: 36px; height: 36px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background var(--t-fast), border-color var(--t-fast), color var(--t-fast); }
+.kit__arrow svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.kit__arrow:hover { border-color: var(--accent); color: var(--accent); }
+.kit__arrow:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.kit__meta { gap: .6rem; }
+.kit__count { min-width: 4.6em; text-align: center; white-space: nowrap; }
+.kit__label.eyebrow { font-size: .72rem; }
+
+/* Currency switch (USD / BBD) */
+.cur-switch { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+.cur-switch button { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--font-mono); font-size: .78rem; font-weight: 600; letter-spacing: .08em; padding: .5rem .95rem; min-height: 36px; border-radius: 999px; cursor: pointer; transition: background var(--t-fast), color var(--t-fast); }
+.cur-switch button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.cur-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.price-switch { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1.6rem; font-size: .9rem; }
+.price-note .cur-switch { margin-left: auto; }
+@media (max-width: 599px) { .kit__ticks { display: none; } }
+@media (min-width: 720px) { .kit.is-live .kit__inner { grid-template-columns: auto minmax(0, 1fr) auto; } }
+.plan__price strong .money { font-size: inherit; color: inherit; }
+[data-theme="dark"] .cur-switch { background: transparent; }
