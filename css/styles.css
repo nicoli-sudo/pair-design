@@ -204,8 +204,21 @@ button, input, select, textarea { font: inherit; color: inherit; }
   font-size: .86rem; font-weight: 500; color: var(--ink); box-shadow: var(--shadow-1);
 }
 .hero__badge b { background: var(--ink); color: var(--paper); border-radius: 999px; padding: .15rem .55rem; font-family: var(--font-mono); font-size: .7rem; font-weight: 500; letter-spacing: .08em; }
-.hero h1 { font-size: var(--fs-hero); margin-top: 1.4rem; letter-spacing: -.04em; line-height: .98; }
-.hero h1 .hl { position: relative; white-space: nowrap; }
+.hero h1 { font-size: var(--fs-hero); margin-top: 1.4rem; letter-spacing: -.015em; line-height: 1.02; }
+.hero h1 .hl { position: relative; }
+/* Narrow screens: the highlighted words may wrap, so each word gets its own underline */
+.hero h1 .hl .w { position: relative; }
+.hero h1 .hl .w::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: .24em; height: .16em; z-index: -1;
+  background: var(--accent); border-radius: 3px; transform-origin: left; transform: scaleX(var(--hl, 1));
+}
+@media (min-width: 640px) {
+  .hero h1 .hl { white-space: nowrap; }
+  .hero h1 .hl .w::before { content: none; }
+}
+@media (max-width: 639px) { .hero h1 .hl::after { content: none; } }
+.js .hero h1 .hl .w::before { --hl: 0; transition: transform 700ms var(--ease) 900ms; }
+.js .hero h1.is-in .hl .w::before { --hl: 1; }
 .hero h1 .hl::after {
   content: ""; position: absolute; left: -.04em; right: -.04em; bottom: .06em; height: .2em; z-index: -1;
   background: var(--accent); border-radius: 4px; transform-origin: left; transform: scaleX(var(--hl, 1));
@@ -217,7 +230,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .hero__facts svg { width: 18px; height: 18px; color: var(--ink); }
 
 /* Word-by-word headline reveal ("animated text") */
-.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+/* Padding gives descenders (p, g, j) and the last letter room inside the clipping box */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .06em .22em 0; margin: 0 -.06em -.22em 0; }
 .split .w > span { display: inline-block; }
 .js .split .w > span { transform: translateY(105%); transition: transform 900ms var(--ease); transition-delay: calc(var(--i) * 55ms + 120ms); }
 .js .split.is-in .w > span { transform: none; }
