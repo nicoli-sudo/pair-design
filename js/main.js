@@ -328,6 +328,8 @@
         // A form service (e.g. Formspree, Web3Forms, Basin) is configured: send for real.
         const data = Object.fromEntries(new FormData(form).entries());
         delete data.company_website;
+        data._subject = `Website enquiry: ${data.business_name || data.name || "new request"}`; // email subject (Formspree, Basin)
+        data.message = enquiryText(); // the whole enquiry as readable text, as in the email fallback
         btn.setAttribute("aria-busy", "true");
         const label = btn.querySelector(".label");
         const original = label.textContent;
