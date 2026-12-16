@@ -1,0 +1,21 @@
+{
+  "name": "Pair Design",
+  "short_name": "Pair Design",
+  "start_url": "/pair-design/",
+  "scope": "/pair-design/",
+  "display": "browser",
+  "background_color": "#f6f4ef",
+  "theme_color": "#15130f",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

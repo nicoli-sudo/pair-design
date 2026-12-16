@@ -225,39 +225,45 @@
     });
   }
 
-  /* ---------- Contact form ---------- */
-  const form = document.getElementById("quote-form");
-  if (form) initForm(form);
+  /* ---------- Quote forms (contact page + home quick enquiry) ---------- */
+  const EMAIL = "pairdesigns@gmail.com";
+  document.querySelectorAll("form[data-quote-form]").forEach(initForm);
 
   function initForm(form) {
+    const el = (name) => form.elements.namedItem(name);
+    const has = (select, v) => select && v && [...select.options].some((o) => o.value === v);
+
+    // Pre-fill from links such as contact.html?package=business or ?design=harbour-lime
     const params = new URLSearchParams(location.search);
     const pkg = params.get("package");
+    if (has(el("package"), pkg)) el("package").value = pkg;
     const design = params.get("design");
-    if (pkg && form.package.querySelector(`option[value="${CSS.escape(pkg)}"]`)) form.package.value = pkg;
-    if (design) {
-      const card = window.PAIR_DESIGNS && window.PAIR_DESIGNS[design];
-      if (card) {
-        if (form.website_type.querySelector(`option[value="${CSS.escape(card.type)}"]`)) form.website_type.value = card.type;
-        if (!form.description.value) {
-          form.description.value = `I'm interested in the ${card.name} design from your portfolio and would like a similar website for my business.\n\n`;
-        }
-        const note = document.getElementById("design-note");
-        if (note) { note.hidden = false; note.querySelector("b").textContent = card.name; }
+    const card = design && window.PAIR_DESIGNS && window.PAIR_DESIGNS[design];
+    if (card) {
+      if (has(el("design"), design)) el("design").value = design;
+      if (has(el("business_type"), card.type)) el("business_type").value = card.type;
+      if (el("description") && !el("description").value) {
+        el("description").value = `I'm interested in the ${card.name} design concept and would like a similar website for my business.\n\n`;
       }
+      const note = document.getElementById("design-note");
+      if (note) { note.hidden = false; note.querySelector("b").textContent = card.name; }
     }
 
     const fields = [...form.querySelectorAll("[data-validate]")];
+    const labelOf = (f) => {
+      const l = form.querySelector(`label[for="${f.id}"]`);
+      return l ? l.firstChild.textContent.trim() : f.name;
+    };
     const messages = {
-      required: (f) => f.dataset.msgRequired || "This field is required.",
       email: "Enter a valid email address, like name@business.com.",
-      phone: "Enter a valid phone number, digits only (spaces, +, - and brackets are fine).",
+      phone: "Enter a valid phone number: digits, spaces, +, - and brackets only.",
       minlength: (f) => `Please add a little more detail (at least ${f.getAttribute("minlength")} characters).`,
     };
 
     const validate = (f) => {
       const v = f.value.trim();
       let msg = "";
-      if (f.required && !v) msg = typeof messages.required === "function" ? messages.required(f) : messages.required;
+      if (f.required && !v) msg = f.dataset.msgRequired || "This field is required.";
       else if (v && f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = messages.email;
       else if (v && f.type === "tel" && !/^\+?[\d\s\-().]{7,20}$/.test(v)) msg = messages.phone;
       else if (v && f.hasAttribute("minlength") && v.length < Number(f.getAttribute("minlength"))) msg = messages.minlength(f);
@@ -266,7 +272,7 @@
       wrap.classList.toggle("has-error", Boolean(msg));
       f.setAttribute("aria-invalid", msg ? "true" : "false");
       if (err) err.textContent = msg;
-      return !msg;
+      return msg;
     };
 
     fields.forEach((f) => {
@@ -275,37 +281,50 @@
       f.addEventListener("change", () => { if (f.tagName === "SELECT") validate(f); });
     });
 
-    const status = document.getElementById("form-status");
+    const status = form.querySelector(".form-status");
     const showStatus = (kind, html, focus = true) => {
       status.className = `form-status form-status--${kind} is-visible`;
       status.innerHTML = html;
       if (focus) status.focus();
     };
+    const svg = (p) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
     const icon = {
-      ok: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
-      warn: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>',
-      error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>',
+      ok: svg('<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>'),
+      warn: svg('<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>'),
+      error: svg('<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'),
     };
+
+    const sep = (label) => (/[?:]$/.test(label) ? label : label + ":");
+    // The enquiry as plain text: every filled-in field, labelled as on the form
+    const enquiryText = () => fields
+      .filter((f) => f.value.trim() && f.name !== "description")
+      .map((f) => `${sep(labelOf(f))} ${f.tagName === "SELECT" ? f.selectedOptions[0].textContent : f.value.trim()}`)
+      .concat(el("description") ? ["", sep(labelOf(el("description"))), el("description").value.trim()] : [])
+      .join("\n");
 
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const results = fields.map(validate);
-      if (results.includes(false)) {
-        const first = fields[results.indexOf(false)];
-        const n = results.filter((r) => !r).length;
-        showStatus("error", `${icon.error}<div><strong>Please check the highlighted ${n === 1 ? "field" : "fields"}.</strong> ${n} ${n === 1 ? "field needs" : "fields need"} attention.</div>`, false);
-        first.focus();
+      const problems = fields.map((f) => [f, validate(f)]).filter(([, m]) => m);
+      if (problems.length) {
+        // Error summary: says what is wrong and links to each field (inline errors stay too)
+        const items = problems.map(([f, m]) => `<li><a href="#${f.id}" data-jump="${f.id}">${escapeHtml(labelOf(f))}: ${escapeHtml(m)}</a></li>`).join("");
+        const n = problems.length;
+        showStatus("error", `${icon.error}<div><strong>Please check ${n === 1 ? "this field" : `these ${n} fields`}.</strong><ul class="form-status__list">${items}</ul></div>`);
+        status.querySelectorAll("[data-jump]").forEach((a) => a.addEventListener("click", (ev) => {
+          ev.preventDefault(); const f = document.getElementById(a.dataset.jump); f.focus(); f.scrollIntoView({ block: "center" });
+        }));
         return;
       }
-      if (form.company_website && form.company_website.value) return; // honeypot: silently ignore bots
+      if (el("company_website") && el("company_website").value) return; // honeypot: silently ignore bots
 
-      const data = Object.fromEntries(new FormData(form).entries());
-      delete data.company_website;
       const endpoint = (form.dataset.endpoint || "").trim();
       const btn = form.querySelector('button[type="submit"]');
+      const email = el("email").value.trim();
 
       if (endpoint) {
         // A form service (e.g. Formspree, Web3Forms, Basin) is configured: send for real.
+        const data = Object.fromEntries(new FormData(form).entries());
+        delete data.company_website;
         btn.setAttribute("aria-busy", "true");
         const label = btn.querySelector(".label");
         const original = label.textContent;
@@ -314,9 +333,9 @@
           const res = await fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(data) });
           if (!res.ok) throw new Error(String(res.status));
           form.reset();
-          showStatus("ok", `${icon.ok}<div><strong>Thank you, your quote request has been sent.</strong> We'll reply to ${escapeHtml(data.email)} by email.</div>`);
+          showStatus("ok", `${icon.ok}<div><strong>Thank you, your enquiry has been sent.</strong> We'll reply to ${escapeHtml(email)} by email.</div>`);
         } catch (err) {
-          showStatus("error", `${icon.error}<div><strong>Sorry, your request couldn't be sent.</strong> Please try again, or email us directly at <a href="mailto:pairdesigns@gmail.com">pairdesigns@gmail.com</a>.</div>`);
+          showStatus("error", `${icon.error}<div><strong>Sorry, your enquiry couldn't be sent.</strong> Please try again, or email us directly at <a href="mailto:${EMAIL}">${EMAIL}</a>.</div>`);
         } finally {
           btn.removeAttribute("aria-busy");
           label.textContent = original;
@@ -325,25 +344,25 @@
       }
 
       // No form service connected yet: hand the enquiry to the visitor's email app.
-      const pkgLabel = form.package.selectedOptions[0]?.textContent || data.package;
-      const typeLabel = form.website_type.selectedOptions[0]?.textContent || data.website_type;
-      const budgetLabel = form.budget.selectedOptions[0]?.textContent || data.budget;
-      const body = [
-        `Full name: ${data.full_name}`,
-        `Business name: ${data.business_name}`,
-        `Email: ${data.email}`,
-        `Phone: ${data.phone || "Not provided"}`,
-        `Type of website: ${typeLabel}`,
-        `Package interested in: ${pkgLabel}`,
-        `Estimated budget: ${budgetLabel}`,
-        "",
-        "Project description:",
-        data.description,
-      ].join("\n");
-      const subject = `Quote request: ${data.business_name}`;
-      const href = `mailto:pairdesigns@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      // This is honest about what happens: nothing is sent until they press Send there.
+      const business = el("business_name") ? el("business_name").value.trim() : "";
+      const text = enquiryText();
+      const href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Website enquiry: ${business}`)}&body=${encodeURIComponent(text)}`;
       window.location.href = href;
-      showStatus("warn", `${icon.warn}<div><strong>Almost done: your email app should now be open.</strong> Your enquiry is filled in and addressed to pairdesigns@gmail.com. Press <b>Send</b> in your email app to complete your request. If nothing opened, <a href="${href}">open the email draft</a> or write to <a href="mailto:pairdesigns@gmail.com">pairdesigns@gmail.com</a>.</div>`);
+      showStatus("warn", `${icon.warn}<div><strong>One more step: press Send in your email app.</strong> Your enquiry is written out and addressed to ${EMAIL}. It is not sent until you send that email.
+        <div class="form-status__actions"><a class="btn btn--sm" href="${href}">Open the email again</a><button class="btn btn--sm btn--ghost" type="button" data-copy>Copy my enquiry</button></div>
+        <small>No email app on this device? Copy your enquiry and paste it into an email to <a href="mailto:${EMAIL}">${EMAIL}</a> from any email account.</small></div>`);
+      const copyBtn = status.querySelector("[data-copy]");
+      copyBtn.addEventListener("click", async () => {
+        const full = `To: ${EMAIL}\nSubject: Website enquiry: ${business}\n\n${text}`;
+        try { await navigator.clipboard.writeText(full); copyBtn.textContent = "Copied"; }
+        catch (err) {
+          const ta = document.createElement("textarea"); ta.value = full; ta.setAttribute("readonly", ""); ta.style.position = "absolute"; ta.style.left = "-9999px";
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand("copy"); copyBtn.textContent = "Copied"; } catch (e2) { copyBtn.textContent = "Copy failed: select the text in your form"; }
+          ta.remove();
+        }
+      });
     });
   }
 
