@@ -1,0 +1,5 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Customer sign-in | Website example</title><link rel="stylesheet" href="style.css"><body><main class="account"><header><a id="back" href="index.html">All websites</a><small>Account</small></header>
+<section><h1>Customer sign-in</h1>
+<p>On a finished website, customers can sign in here to save their details for their next booking. Sign-in is not switched on for this example.</p>
+<p><a id="return" href="index.html">Return to the website</a></p></section></main>
+<script>{const s=new URLSearchParams(location.search).get('site');if(s==='gym'||s==='salon'){const a=document.getElementById('return'),b=document.getElementById('back');a.href=b.href=s+'.html';a.textContent=b.textContent='Return to '+(s==='gym'?'Breakline Fitness':'Sea Grape Studio')}}</script></body></html>
