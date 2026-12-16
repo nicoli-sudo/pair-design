@@ -246,7 +246,7 @@
       if (has(el("design"), design)) el("design").value = design;
       if (has(el("business_type"), card.type)) el("business_type").value = card.type;
       if (el("description") && !el("description").value) {
-        el("description").value = `I'm interested in the ${card.name} design concept and would like a similar website for my business.\n\n`;
+        el("description").value = `I'm interested in the ${card.name} and would like a similar website for my business.\n\n`;
       }
       const note = document.getElementById("design-note");
       if (note) { note.hidden = false; note.querySelector("b").textContent = card.name; }
@@ -371,6 +371,47 @@
 
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  /* ---------- "What we can include" strip ---------- */
+  const kit = document.querySelector(".kit");
+  if (kit && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const items = [...kit.querySelectorAll(".kit__all li")].map((li) => li.textContent);
+    const frame = kit.querySelector(".kit__frame");
+    const word = kit.querySelector(".kit__word");
+    const count = kit.querySelector(".kit__count");
+    const ticks = [...kit.querySelectorAll(".kit__tick")];
+    const total = String(items.length).padStart(2, "0");
+    let i = 0, paused = false;
+    kit.classList.add("is-live");
+    const fit = () => { frame.style.width = ""; frame.style.width = frame.offsetWidth + "px"; };
+    const mark = () => { count.textContent = `${String(i + 1).padStart(2, "0")} / ${total}`; ticks.forEach((t, n) => { t.classList.toggle("is-on", n === i); t.setAttribute("aria-pressed", String(n === i)); }); };
+    mark(); fit();
+    const show = (to) => {
+      word.classList.add("is-out");
+      setTimeout(() => {
+        i = to;
+        word.textContent = items[i];
+        const w = frame.offsetWidth;
+        frame.style.width = "auto";
+        const target = frame.offsetWidth;
+        frame.style.width = w + "px";
+        requestAnimationFrame(() => { frame.style.width = target + "px"; word.classList.remove("is-out"); });
+        mark();
+      }, 260);
+    };
+    const next = () => { if (!paused && !document.hidden) show((i + 1) % items.length); };
+    let timer = setInterval(next, 2600);
+    ticks.forEach((t, n) => t.addEventListener("click", () => {
+      clearInterval(timer);
+      if (n !== i) show(n);
+      timer = setInterval(next, 2600);
+    }));
+    kit.addEventListener("focusin", () => (paused = true));
+    kit.addEventListener("focusout", () => (paused = false));
+    kit.addEventListener("mouseenter", () => (paused = true));
+    kit.addEventListener("mouseleave", () => (paused = false));
+    window.addEventListener("resize", () => { frame.style.width = "auto"; fit(); });
   }
 
   /* ---------- Year ---------- */

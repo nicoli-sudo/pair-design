@@ -1084,3 +1084,36 @@ button[data-device] { min-height: 44px; }
 /* Team photos */
 .member__photo.has-photo { background: var(--paper-2); }
 .member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
+
+/* ---------- "What we can include" strip (replaces the scrolling ticker) ----------
+   One item at a time inside the logo's crop marks: ink corner top-left, Signal corner bottom-right. */
+.kit { border-block: 1px solid var(--line); background: var(--paper); }
+.kit__inner { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; padding-block: 1.6rem; }
+.kit__label, .kit__count { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.kit__stage { display: flex; justify-content: center; }
+.kit__frame { position: relative; display: inline-block; padding: .55rem 1.15rem; transition: width .45s cubic-bezier(.2,.8,.2,1); overflow: hidden; text-align: center; }
+.kit__frame::before, .kit__frame::after { content: ""; position: absolute; width: 14px; height: 14px; border: 0 solid; border-radius: 1px; }
+.kit__frame::before { top: 0; left: 0; border-top-width: 3px; border-left-width: 3px; border-color: var(--ink); }
+.kit__frame::after { right: 0; bottom: 0; border-bottom-width: 3px; border-right-width: 3px; border-color: var(--accent); }
+.kit__word { display: inline-block; font-family: var(--font-head); font-weight: 600; font-size: clamp(1.25rem, 1rem + 1vw, 1.7rem); letter-spacing: -.02em; white-space: nowrap; transition: opacity .25s ease, transform .25s ease; }
+.kit__word.is-out { opacity: 0; transform: translateY(.4em); }
+.kit__meta { display: flex; align-items: center; justify-content: flex-end; gap: .9rem; }
+.kit__ticks { display: flex; }
+.kit__tick { appearance: none; border: 0; background: none; padding: 0 3px; height: 36px; min-width: 18px; display: grid; place-items: center; cursor: pointer; border-radius: 6px; color: inherit; }
+.kit__tick i { display: block; width: 12px; height: 3px; border-radius: 2px; background: var(--line); transition: background .3s, width .3s; }
+.kit__tick:hover i { background: var(--muted); }
+.kit__tick.is-on i { width: 20px; background: var(--accent); }
+.kit__tick:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+/* Without JavaScript, or with reduced motion: a calm static list instead */
+.kit__all { display: none; list-style: none; margin: 0; padding: 0; grid-column: 1 / -1; flex-wrap: wrap; justify-content: center; gap: .5rem 1.4rem; font-family: var(--font-head); font-weight: 500; }
+.kit__all li { display: inline-flex; align-items: center; gap: .55rem; }
+.kit__all li::before { content: ""; width: 7px; height: 7px; border-top: 2px solid var(--ink); border-left: 2px solid var(--ink); }
+.kit:not(.is-live) .kit__stage, .kit:not(.is-live) .kit__meta { display: none; }
+.kit:not(.is-live) .kit__all { display: flex; }
+.kit:not(.is-live) .kit__inner { grid-template-columns: 1fr; justify-items: center; gap: .9rem; }
+.kit.is-live .kit__all { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; display: block; }
+[data-theme="dark"] .kit__frame::before, [data-theme="dark"] .kit__all li::before { border-color: var(--ink); }
+@media (max-width: 719px) {
+  .kit__inner { grid-template-columns: 1fr; justify-items: center; gap: .8rem; text-align: center; }
+  .kit__meta { justify-content: center; }
+}
