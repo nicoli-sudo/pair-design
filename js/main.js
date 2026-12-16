@@ -81,6 +81,20 @@
       try { localStorage.setItem("pd-theme", next); } catch (e) { /* private mode: choice lasts for this page only */ }
     });
   }
+  // A subtle hint on the theme button the first time someone arrives (once per visit)
+  if (themeBtn && !reduceMotion) {
+    let seen = false;
+    try { seen = sessionStorage.getItem("pd-theme-hint") === "1"; sessionStorage.setItem("pd-theme-hint", "1"); } catch (e) { /* storage off: show it */ }
+    if (!seen) {
+      const stop = () => themeBtn.classList.remove("theme-hint");
+      window.setTimeout(() => {
+        themeBtn.classList.add("theme-hint");
+        window.setTimeout(stop, 3700);
+      }, 800);
+      themeBtn.addEventListener("pointerenter", stop, { once: true });
+      themeBtn.addEventListener("focus", stop, { once: true });
+    }
+  }
   // Follow the device setting until the visitor picks a theme themselves
   systemDark.addEventListener("change", (e) => { if (!saved()) applyTheme(e.matches ? "dark" : "light", true); });
 

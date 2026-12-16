@@ -695,6 +695,28 @@ a:has(> .mock) { text-decoration: none; display: block; }
 .theme-toggle .sun { opacity: 0; transform: rotate(-90deg) scale(.5); }
 [data-theme="dark"] .theme-toggle .moon { opacity: 0; transform: rotate(90deg) scale(.5); }
 [data-theme="dark"] .theme-toggle .sun { opacity: 1; transform: none; }
+/* First-visit hint: a soft accent ring pulses twice and the icon gives a small turn */
+.theme-toggle::after {
+  content: ""; position: absolute; inset: 4px; border-radius: inherit; pointer-events: none;
+  box-shadow: 0 0 0 0 var(--accent); opacity: 0;
+}
+.theme-toggle.theme-hint { animation: theme-glow 1.2s ease-in-out 3; }
+.theme-toggle.theme-hint::after { animation: theme-ring 1.2s var(--ease) 3; }
+.theme-toggle.theme-hint svg { animation: theme-nudge 1.2s var(--ease) 3; }
+@keyframes theme-glow {
+  0%, 100% { background-color: transparent; }
+  35% { background-color: var(--accent-soft); }
+}
+@keyframes theme-ring {
+  0% { opacity: .9; box-shadow: 0 0 0 0 var(--accent); }
+  100% { opacity: 0; box-shadow: 0 0 0 16px var(--accent); }
+}
+@keyframes theme-nudge {
+  0%, 100% { rotate: 0deg; scale: 1; }
+  25% { rotate: -24deg; scale: 1.18; }
+  55% { rotate: 14deg; scale: 1.08; }
+}
+@media (prefers-reduced-motion: reduce) { .theme-toggle.theme-hint, .theme-toggle.theme-hint::after, .theme-toggle.theme-hint svg { animation: none; } }
 /* Smooth colour change while switching (removed again by JS) */
 .theme-switching, .theme-switching *, .theme-switching *::before, .theme-switching *::after {
   transition: background-color 320ms ease, color 320ms ease, border-color 320ms ease, box-shadow 320ms ease, fill 320ms ease !important;
