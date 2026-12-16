@@ -28,6 +28,11 @@ Icons
   OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
   CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
+WhatsApp icon
+- The WhatsApp symbol on chat buttons is from Simple Icons (simpleicons.org),
+  CC0 1.0. The WhatsApp name and logo are trademarks of WhatsApp LLC, used
+  only to link to Pair Design's own WhatsApp chat.
+
 Photographs in the design concepts
 - Photos in the Breakline Fitness and Sea Grape Studio concepts, and in the
   IslandFlow concepts, are from Unsplash (unsplash.com) under the Unsplash

@@ -527,7 +527,7 @@ a.deck:hover .deck__go svg { transform: translateX(3px); }
 .member__body p { margin-top: .8rem; color: var(--muted); font-size: .95rem; }
 
 .mission { font-family: var(--font-head); font-size: clamp(1.6rem, 1.1rem + 2vw, 2.6rem); line-height: 1.15; letter-spacing: -.03em; font-weight: 500; max-width: 26ch; }
-.mission em { font-style: normal; background: linear-gradient(transparent 62%, var(--accent) 62% 90%, transparent 90%); }
+.mission em { font-style: normal; text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: .09em; text-underline-offset: .16em; text-decoration-skip-ink: none; }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; gap: clamp(1.5rem, 1rem + 2vw, 3rem); align-items: start; }
@@ -1024,7 +1024,7 @@ a:has(> .mock) { text-decoration: none; display: block; }
 .contact-way__go { width: 18px; height: 18px; flex: none; color: var(--muted-dark); transition: transform var(--t) var(--ease), color var(--t); }
 .contact-way:hover .contact-way__go { transform: translateX(3px); color: var(--accent); }
 .contact-way--whatsapp { border-color: #2f5a3f; }
-.contact-way--whatsapp .icon-tile { background: #25d366; color: #0b2b17; }
+.contact-way--whatsapp .icon-tile { background: #25d366; color: #fff; }
 .contact-way--whatsapp:hover { border-color: #25d366; }
 .contact-card .contact-card__title { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.8rem); margin-top: .9rem; color: var(--paper); }
 .contact-card > p { margin-top: .7rem; }
@@ -1081,3 +1081,6 @@ button[data-device] { min-height: 44px; }
 /* Hero badge stays on one line on phones */
 @media (max-width: 419px) { .hero__badge { font-size: .76rem; } }
 @media (min-width: 370px) and (max-width: 419px) { .hero__badge { white-space: nowrap; } }
+/* Team photos */
+.member__photo.has-photo { background: var(--paper-2); }
+.member__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; }
