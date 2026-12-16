@@ -420,22 +420,25 @@
     window.addEventListener("resize", () => { frame.style.width = "auto"; fit(); });
   }
 
-  /* ---------- Currency: USD by default, BBD on request (US$1 = BBD $2) ---------- */
+  /* ---------- Currency: USD by default; BBD (US$1 = BBD $2) or approximate GBP on request ---------- */
   const fmtMoney = (v) => (Number.isInteger(v) ? v.toLocaleString("en-US") : v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }));
   const setCurrency = (cur) => {
-    const rate = cur === "BBD" ? 1 : 0.5;
+    // BBD is stored; USD is half (fixed peg); GBP is a rounded figure worked out at build time
+    const val = (el, two) => (cur === "GBP" ? Number(two ? el.dataset.gbp2 : el.dataset.gbp)
+      : Number(two ? el.dataset.bbd2 : el.dataset.bbd) * (cur === "BBD" ? 1 : 0.5));
+    const sym = cur === "GBP" ? "£" : "$";
     document.querySelectorAll(".money").forEach((el) => {
-      const a = "$" + fmtMoney(Number(el.dataset.bbd) * rate);
+      const a = sym + fmtMoney(val(el, false));
       if (el.dataset.bare) { el.textContent = a; return; }
-      const b = el.dataset.bbd2 ? " – $" + fmtMoney(Number(el.dataset.bbd2) * rate) : "";
+      const b = el.dataset.bbd2 ? " – " + sym + fmtMoney(val(el, true)) : "";
       el.textContent = `${cur} ${a}${b}`;
     });
     document.querySelectorAll(".cur").forEach((el) => (el.textContent = cur));
-    document.querySelectorAll("option[data-usd]").forEach((o) => (o.textContent = cur === "BBD" ? o.dataset.bbdLabel : o.dataset.usd));
+    document.querySelectorAll("option[data-usd]").forEach((o) => (o.textContent = cur === "BBD" ? o.dataset.bbdLabel : cur === "GBP" ? o.dataset.gbpLabel : o.dataset.usd));
     document.querySelectorAll(".cur-switch button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cur === cur)));
   };
   let currency = "USD";
-  try { if (localStorage.getItem("pd-currency") === "BBD") currency = "BBD"; } catch (_) {}
+  try { const saved = localStorage.getItem("pd-currency"); if (saved === "BBD" || saved === "GBP") currency = saved; } catch (_) {}
   if (currency !== "USD") setCurrency(currency);
   document.querySelectorAll(".cur-switch button").forEach((b) => b.addEventListener("click", () => {
     currency = b.dataset.cur;
