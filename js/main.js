@@ -126,7 +126,11 @@
     walk(el);
     [...el.children].forEach((c) => c.setAttribute("aria-hidden", "true"));
     el.classList.add("split");
-    requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add("is-in")));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      el.classList.add("is-in");
+      // Once every word has risen into place, stop clipping so no letter is ever cut off
+      window.setTimeout(() => el.classList.add("is-done"), reduceMotion ? 0 : i * 55 + 1200);
+    }));
   });
 
   /* ---------- Scroll reveal ---------- */
