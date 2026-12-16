@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sea Grape Studio | Hair, Barber and Spa in Speightstown (design concept)</title>
+<meta name="description" content="A salon, barber and spa website design concept by Pair Design for a fictional Barbados studio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f3ece2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sand:#f3ece2;--paper:#fbf8f3;--sage:#2e4a3f;--sage2:#3f6253;--brass:#a8793f;--ink:#1f2622;--mute:#5d665f;--line:#e2d8c9;--serif:"DM Serif Display",Georgia,serif;--body:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.65 var(--body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.04;margin:0;letter-spacing:-.01em}
+h2{font-size:clamp(2.3rem,5vw,3.8rem)}
+em{font-style:italic;color:var(--brass)}
+.kicker{font-size:.8rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--sage2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:.8rem 1.6rem;border-radius:999px;font:700 .92rem var(--body);text-decoration:none;border:1.5px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn--sage{background:var(--sage);color:var(--paper)}
+.btn--sage:hover{background:#243c33}
+.btn--line{border-color:var(--sage);color:var(--sage)}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.concept{background:var(--sage);color:var(--paper);font-size:.8rem;text-align:center;padding:.45rem 1rem}
+.concept a{font-weight:700}
+.nav{position:sticky;top:0;z-index:20;background:rgba(243,236,226,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:72px}
+.logo{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--serif);font-size:1.45rem;line-height:1}
+.logo svg{width:34px;height:34px;color:var(--sage)}
+.logo small{display:block;font:700 .62rem var(--body);letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-top:.25rem}
+.nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0;font-weight:600;font-size:.93rem}
+.nav ul a{text-decoration:none;color:var(--mute)}
+.nav ul a:hover{color:var(--ink)}
+@media(max-width:860px){.nav ul{display:none}.nav .btn{padding:.6rem 1.1rem;min-height:44px;font-size:.82rem}}
+/* hero */
+.hero{padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,7vw,6rem)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.hero h1{font-size:clamp(3.2rem,8vw,6.4rem);margin:1.2rem 0 1.4rem}
+.hero p{font-size:1.12rem;color:var(--mute);max-width:31rem;margin:0 0 2rem}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:.8rem}
+.trio{display:flex;gap:2rem;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--line);flex-wrap:wrap}
+.trio b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:400}
+.trio span{font-size:.85rem;color:var(--mute)}
+.photos{position:relative;padding:0 0 3.5rem 3.5rem}
+.photos .main{border-radius:200px 200px 18px 18px;aspect-ratio:4/5;object-fit:cover;object-position:25% center;width:100%}
+.photos .small{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:8px solid var(--sand)}
+.photos .badge{position:absolute;right:-10px;top:12%;background:var(--paper);border-radius:14px;padding:.9rem 1.1rem;box-shadow:0 18px 40px -20px rgba(31,38,34,.45);font-size:.85rem;font-weight:600}
+.photos .badge b{display:block;font-family:var(--serif);font-weight:400;font-size:1.3rem;color:var(--sage)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.photos{order:-1;padding:0 0 2.2rem 2rem;max-width:520px}.photos .main{aspect-ratio:5/4;border-radius:140px 140px 18px 18px}.photos .small{width:34%}.photos .badge{right:0;top:auto;bottom:0;padding:.6rem .9rem;font-size:.78rem}.photos .badge b{font-size:1.05rem}.hero h1{margin-top:.8rem}}
+section{padding:clamp(4rem,8vw,6.5rem) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:2.5rem}
+.head p{max-width:30rem;color:var(--mute);margin:0}
+/* three rooms */
+.rooms{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.room{background:var(--paper);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.room img{aspect-ratio:4/3;object-fit:cover;width:100%;transition:transform .6s}
+.room:hover img{transform:scale(1.04)}
+.room figure{margin:0;overflow:hidden}
+.room div{padding:1.5rem 1.6rem 1.8rem}
+.room h3{font-size:1.9rem}
+.room p{color:var(--mute);margin:.5rem 0 1rem}
+.room a{font-weight:700;color:var(--sage);text-decoration-thickness:1.5px;text-underline-offset:4px}
+@media(max-width:900px){.rooms{grid-template-columns:1fr}}
+/* menu */
+.menu-sec{background:var(--sage);color:var(--paper)}
+.menu-sec .kicker{color:#c9b28c}
+.menu-sec .head p{color:#c9d3cd}
+.tabs{display:inline-flex;gap:4px;background:rgba(255,255,255,.08);padding:5px;border-radius:999px;margin-bottom:2rem;flex-wrap:wrap}
+.tabs button{min-height:44px;padding:.5rem 1.4rem;border-radius:999px;border:0;background:transparent;color:#dfe6e1;font:700 .9rem var(--body);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--paper);color:var(--sage)}
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:0 4rem}
+.item{display:grid;grid-template-columns:1fr auto;gap:.2rem 1rem;padding:1.15rem 0;border-bottom:1px solid rgba(255,255,255,.14)}
+.item b{font-family:var(--serif);font-weight:400;font-size:1.35rem}
+.item span{font-weight:700;color:#e6cf9f;white-space:nowrap}
+.item small{grid-column:1/-1;color:#bccac2;font-size:.9rem}
+.menu-sec .note{color:#a9bab0;font-size:.85rem;margin-top:1.5rem}
+@media(max-width:760px){.menu{grid-template-columns:1fr}}
+/* booking */
+.book{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(2rem,5vw,4rem);align-items:start}
+.book aside img{border-radius:18px;aspect-ratio:1;object-fit:cover;width:100%;margin-top:2rem}
+.card{background:var(--paper);border-radius:18px;padding:clamp(1.4rem,4vw,2.4rem);box-shadow:0 30px 60px -40px rgba(31,38,34,.4)}
+.step{margin-bottom:1.6rem}
+.step > span{display:block;font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:.7rem}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{min-height:44px;padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--line);background:#fff;font:600 .9rem var(--body);color:var(--ink);cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--sage);border-color:var(--sage);color:var(--paper)}
+.pills button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+label{display:grid;gap:.35rem;font-weight:600;font-size:.88rem}
+input{font:16px var(--body);min-height:48px;padding:.6rem .9rem;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+input:focus{outline:3px solid var(--sage2);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.err{color:#a3262a;font-size:.82rem;font-weight:600;min-height:1em}
+.summary{background:var(--sand);border-radius:12px;padding:1rem 1.2rem;margin:1.2rem 0;font-size:.95rem}
+.ok{background:#e4ede8;border-left:4px solid var(--sage);padding:.8rem 1rem;border-radius:6px;font-size:.92rem;margin-top:1rem}
+@media(max-width:900px){.book{grid-template-columns:1fr}.book aside img{display:none}}
+@media(max-width:520px){.row{grid-template-columns:1fr}}
+/* visit */
+.visit{background:var(--paper);border-top:1px solid var(--line)}
+.visit .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.visit h3{font-size:1.5rem;margin-bottom:.6rem}
+.visit p,.visit dd{color:var(--mute);margin:0}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;margin:0}
+.visit dt{font-weight:600}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+footer{background:var(--ink);color:#b8bfba;font-size:.88rem;padding:2rem 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.room img{transition:none}}
+</style>
+</head>
+<body>
+<div class="concept">Design concept by Pair Design for a fictional business. <a href="../work.html">Back to Our Work</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 4c8 6 12 13 12 20a12 12 0 0 1-24 0c0-7 4-14 12-20Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 10v26M20 20l-6-5M20 26l7-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Sea Grape<small>Hair · Barber · Spa</small></span></a>
+    <nav aria-label="Main"><ul><li><a href="#studio">The studio</a></li><li><a href="#menu">Services</a></li><li><a href="#book">Book</a></li><li><a href="#visit">Visit</a></li></ul></nav>
+    <a class="btn btn--sage" href="#book">Book now</a>
+  </div>
+</header>
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="kicker">Speightstown, St. Peter</span>
+      <h1>Look good. <em>Feel</em> better.</h1>
+      <p>Cuts, colour, fresh fades and slow, quiet spa treatments, all under one roof by the sea. Book online in under a minute.</p>
+      <div class="hero__ctas"><a class="btn btn--sage" href="#book">Book an appointment</a><a class="btn btn--line" href="#menu">View services and prices</a></div>
+      <div class="trio"><div><b>Hair</b><span>Cuts, colour, braids</span></div><div><b>Barber</b><span>Fades, beards, shaves</span></div><div><b>Spa</b><span>Massage, facials, nails</span></div></div>
+    </div>
+    <div class="photos">
+      <img class="main" src="https://images.unsplash.com/photo-1600948836101-f9ffda59d250?w=1000&q=70&auto=format&fit=crop" alt="Calm salon interior with round mirrors and styling chairs" fetchpriority="high">
+      <img class="small" src="https://images.unsplash.com/photo-1515377905703-c4788e51af15?w=600&q=70&auto=format&fit=crop" alt="Close-up of a dropper of facial oil" loading="lazy">
+      <div class="badge"><b>Open late</b>Thursday and Friday until 8 pm</div>
+    </div>
+  </div>
+</section>
+
+<section id="studio" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><div><span class="kicker">The studio</span><h2 style="margin-top:.8rem">Three rooms. <em>One</em> calm place.</h2></div><p>Our stylists, barbers and therapists work side by side, so you can book a cut, a beard trim and a massage in one visit.</p></div>
+    <div class="rooms">
+      <article class="room"><figure><img src="https://images.unsplash.com/photo-1560066984-138dadb4c035?w=900&q=70&auto=format&fit=crop" alt="Bright salon with styling stations" loading="lazy"></figure><div><h3>The salon</h3><p>Precision cuts, colour, silk presses, braids and treatments for every hair type.</p><a href="#menu" data-tab="hair">Hair services</a></div></article>
+      <article class="room"><figure><img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=900&q=70&auto=format&fit=crop" alt="Barber shaving a client's beard" loading="lazy"></figure><div><h3>The barber bar</h3><p>Skin fades, line-ups, beard sculpting and hot towel shaves. Walk-ins welcome.</p><a href="#menu" data-tab="barber">Barber services</a></div></article>
+      <article class="room"><figure><img src="https://images.unsplash.com/photo-1544161515-4ab6ce6db874?w=900&q=70&auto=format&fit=crop" alt="Therapist giving a relaxing back massage" loading="lazy"></figure><div><h3>The spa</h3><p>Massage, facials, manicures and pedicures in quiet, private rooms.</p><a href="#menu" data-tab="spa">Spa treatments</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="head"><div><span class="kicker">Services and prices</span><h2 style="margin-top:.8rem">The menu.</h2></div><p>Every visit starts with a short consultation, so you always know the price before we begin.</p></div>
+    <div class="tabs" role="tablist" aria-label="Service type" id="tabs"></div>
+    <div class="menu" id="menu-list" role="tabpanel"></div>
+    <p class="note">Sample services and prices in BBD for this design concept.</p>
+  </div>
+</section>
+
+<section id="book">
+  <div class="wrap book">
+    <aside>
+      <span class="kicker">Online booking</span>
+      <h2 style="margin-top:.8rem">Choose a time that <em>suits you.</em></h2>
+      <p style="color:var(--mute);max-width:28rem">Pick your service, day and time. You will get a confirmation email and a reminder the day before.</p>
+      <img src="https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?w=800&q=70&auto=format&fit=crop" alt="Client relaxing during a facial treatment" loading="lazy">
+    </aside>
+    <form class="card" id="book-form" novalidate>
+      <div class="step"><span>1. Service</span><div class="pills" id="svc"></div></div>
+      <div class="step"><span>2. Day</span><div class="pills" id="day"></div></div>
+      <div class="step"><span>3. Time</span><div class="pills" id="time"></div></div>
+      <div class="row">
+        <label>Name<input name="name" autocomplete="name"><span class="err" id="e-name"></span></label>
+        <label>Email<input name="email" type="email" autocomplete="email"><span class="err" id="e-email"></span></label>
+      </div>
+      <div class="summary" id="summary" aria-live="polite"></div>
+      <button class="btn btn--sage" type="submit" style="width:100%">Request appointment</button>
+      <div id="book-status" role="status"></div>
+    </form>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div><h3>Find us</h3><p>Speightstown, St. Peter, a short walk from the waterfront. Free parking behind the studio.</p></div>
+    <div><h3>Opening hours</h3><dl><dt>Tue – Wed</dt><dd>9 am – 6 pm</dd><dt>Thu – Fri</dt><dd>9 am – 8 pm</dd><dt>Saturday</dt><dd>8 am – 5 pm</dd><dt>Sun – Mon</dt><dd>Closed</dd></dl></div>
+    <div><h3>Good to know</h3><p>Please arrive five minutes early. Give us 24 hours' notice if you need to change your booking.</p></div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>Sea Grape Studio · Speightstown, St. Peter, Barbados</span><span>Website design concept by <a href="../index.html">Pair Design</a></span></div></footer>
+<script>
+{
+const menu = {
+  hair:["Hair",[["Cut and style","45 min · wash, cut and blow-dry",85],["Silk press","90 min · wash, treatment and press",140],["Full colour","2 hrs · includes toner and gloss",220],["Knotless braids","4 hrs · medium length",300],["Deep treatment","30 min · moisture or protein",60],["Kids' cut","30 min · ages 12 and under",45]]],
+  barber:["Barber",[["Skin fade","40 min · finished with a hot towel",50],["Haircut and beard","60 min · cut, line-up and beard shape",75],["Line-up","15 min · edges only",25],["Hot towel shave","30 min · straight razor",55],["Beard sculpt","25 min · trim, shape and oil",35],["Kids' cut","30 min · ages 12 and under",35]]],
+  spa:["Spa",[["Swedish massage","60 min · full body, light to medium",160],["Deep tissue massage","60 min · focused pressure",180],["Glow facial","50 min · cleanse, exfoliate and mask",150],["Classic manicure","40 min · shape, cuticles and polish",55],["Spa pedicure","60 min · soak, scrub and polish",80],["Couples massage","60 min · side by side",300]]]
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const tabs = document.getElementById("tabs"), list = document.getElementById("menu-list");
+let tab = "hair";
+function renderMenu(){
+  tabs.innerHTML = Object.entries(menu).map(([k,[n]]) => `<button type="button" role="tab" aria-selected="${k===tab}" data-k="${k}">${n}</button>`).join("");
+  list.innerHTML = menu[tab][1].map(([n,d,p]) => `<div class="item"><b>${esc(n)}</b><span>$${p}</span><small>${esc(d)}</small></div>`).join("");
+}
+tabs.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { tab = b.dataset.k; renderMenu(); tabs.querySelector(`[data-k="${tab}"]`).focus(); } });
+document.querySelectorAll("[data-tab]").forEach(a => a.addEventListener("click", () => { tab = a.dataset.tab; renderMenu(); }));
+renderMenu();
+
+/* booking */
+const svcs = ["Cut and style","Skin fade","Haircut and beard","Swedish massage","Glow facial","Spa pedicure"];
+const dayNames = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+const open = {2:[9,18],3:[9,18],4:[9,20],5:[9,20],6:[8,17]};
+const days = [];
+for (let i = 1; days.length < 6; i++) { const d = new Date(); d.setDate(d.getDate() + i); if (open[d.getDay()]) days.push(d); }
+const state = {svc: svcs[0], day: 0, time: null};
+const taken = ["10:00","13:30","15:00"];
+const $ = id => document.getElementById(id);
+function pills(el, items, isOn, onPick, disabled = () => false){
+  el.innerHTML = items.map((t,i) => `<button type="button" aria-pressed="${isOn(i)}" data-i="${i}" ${disabled(i) ? "disabled" : ""}>${esc(t)}</button>`).join("");
+  el.onclick = e => { const b = e.target.closest("button"); if (b && !b.disabled) { onPick(+b.dataset.i); render(); el.querySelector(`[data-i="${b.dataset.i}"]`).focus(); } };
+}
+function times(){
+  const [a,b] = open[days[state.day].getDay()], out = [];
+  for (let h = a; h < b - 1; h += 1.5) out.push(`${Math.floor(h)}:${h % 1 ? "30" : "00"}`);
+  return out;
+}
+function render(){
+  const ts = times();
+  pills($("svc"), svcs, i => svcs[i] === state.svc, i => state.svc = svcs[i]);
+  pills($("day"), days.map(d => `${dayNames[d.getDay()]} ${d.getDate()}`), i => i === state.day, i => { state.day = i; state.time = null; });
+  pills($("time"), ts, i => ts[i] === state.time, i => state.time = ts[i], i => taken.includes(ts[i]) && state.day === 0);
+  const d = days[state.day];
+  $("summary").textContent = `${state.svc} · ${d.toLocaleDateString("en-GB", {weekday:"long", day:"numeric", month:"long"})}${state.time ? " at " + state.time : " · pick a time"}`;
+}
+render();
+$("book-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = e.target, n = f.elements["name"].value.trim(), m = f.elements["email"].value.trim();
+  const okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+  $("e-name").textContent = n ? "" : "Please enter your name.";
+  $("e-email").textContent = okMail ? "" : "Please enter a valid email address.";
+  if (!state.time) { $("book-status").innerHTML = '<p class="err">Please choose a time.</p>'; return; }
+  $("book-status").innerHTML = n && okMail ? '<p class="ok">This is a design concept, so bookings are not sent. On your real website, this would connect to your booking calendar.</p>' : "";
+});
+}
+</script>
+</body>
+</html>
