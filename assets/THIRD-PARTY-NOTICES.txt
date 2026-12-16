@@ -1,8 +1,8 @@
-Pair Design website: third-party material and licences
+PairDesigns website: third-party material and licences
 =======================================================
 
 All website copy, the logo, the layout code (HTML, CSS, JavaScript) and the
-build script were written for Pair Design. The items below come from others.
+build script were written for PairDesigns. The items below come from others.
 
 Fonts (self-hosted in assets/fonts, downloaded from Google Fonts)
 - Outfit, Work Sans and JetBrains Mono. All are licensed under the
@@ -31,7 +31,7 @@ Icons
 WhatsApp icon
 - The WhatsApp symbol on chat buttons is from Simple Icons (simpleicons.org),
   CC0 1.0. The WhatsApp name and logo are trademarks of WhatsApp LLC, used
-  only to link to Pair Design's own WhatsApp chat.
+  only to link to PairDesigns' own WhatsApp chat.
 
 Photographs in the design concepts
 - Photos in all eight design concepts are from Unsplash (unsplash.com) under the Unsplash
@@ -43,7 +43,7 @@ Layout ideas
 - A few section layouts (the floating navigation bar, the stacked preview
   cards, the layered pricing cards) were inspired by examples on 21st.dev.
   No code was copied: each was rewritten from scratch in plain CSS and
-  JavaScript with Pair Design's own styles.
+  JavaScript with PairDesigns' own styles.
 
 Design concepts
 - The businesses shown on Our Work are fictional examples, not clients.

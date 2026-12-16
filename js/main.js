@@ -1,4 +1,4 @@
-/* Pair Design — site behaviour. No dependencies. */
+/* PairDesigns — site behaviour. No dependencies. */
 (() => {
   "use strict";
   const root = document.documentElement;
