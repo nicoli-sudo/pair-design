@@ -197,10 +197,13 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* ---------- Hero ---------- */
 .hero { position: relative; padding-top: calc(110px + 2vw); padding-bottom: clamp(3rem, 2rem + 4vw, 6rem); overflow: hidden; }
 .hero__grid { display: grid; gap: clamp(2.5rem, 2rem + 3vw, 4rem); align-items: center; }
-@media (min-width: 1180px) {
+@media (min-width: 1240px) {
   .hero__grid { grid-template-columns: 1.02fr 1fr; }
   /* the back cards of the deck fan out to the left: keep them clear of the headline */
-  .hero__grid > .deck { margin-left: clamp(64px, 6vw, 96px); }
+  .hero__grid > .deck { margin-left: clamp(80px, 7vw, 112px); }
+  /* on hover the back cards lift instead of fanning further towards the headline */
+  .hero__grid > a.deck:is(:hover, :focus-visible) .deck__card:nth-child(1) { --x: -26%; --y: -38%; }
+  .hero__grid > a.deck:is(:hover, :focus-visible) .deck__card:nth-child(2) { --x: -13%; --y: -19%; }
 }
 /* the headline always sits above the deck, so no letter can be covered */
 .hero__grid > div:first-child { position: relative; z-index: 2; }
