@@ -250,3 +250,8 @@ main.gym{--shade:9 13 22}main.salon{--shade:22 36 30}
 .salon h1{font-style:italic}
 .salon footer{background:#2e4a3f}
 .salon #menu img{border-radius:50% 50% 8px 8px;order:2}
+/* PairDesigns: way back to the main site from every template */
+.pd-home{position:fixed;left:16px;bottom:16px;z-index:9999;display:inline-flex;align-items:center;gap:.45rem;min-height:44px;padding:.55rem 1rem;border-radius:999px;background:#0f0e0c;color:#f3f0e9;font:600 14px/1 system-ui,-apple-system,"Segoe UI",sans-serif;text-decoration:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.14);transition:transform .2s ease,background .2s ease}
+.pd-home:hover{transform:translateY(-2px);background:#ff5a1f}
+.pd-home:focus-visible{outline:3px solid #ff5a1f;outline-offset:3px}
+@media print{.pd-home{display:none}}
