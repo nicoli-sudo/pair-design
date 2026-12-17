@@ -25,7 +25,7 @@
       var col = S.mobile ? S.ink : "#ffffff", px = x0 + (x1 - x0) * Math.min(1, S.p * 1.25);
       ctx.strokeStyle = col; ctx.globalAlpha = .4; ctx.lineWidth = 2; ctx.setLineDash([2, 7]); ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.setLineDash([]);
       ctx.globalAlpha = 1; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(px, y); ctx.stroke();
-      ctx.font = "700 " + (S.mobile ? 11 : 12) + "px " + getComputedStyle(document.body).fontFamily; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
+      ctx.font = "700 " + (S.mobile ? 11 : 12) + "px " + S.font; ctx.textAlign = "center"; ctx.textBaseline = "bottom";
       stops.forEach(function (t, i) { var x = x0 + (x1 - x0) * i / 2, on = px >= x - 1; ctx.fillStyle = col; ctx.globalAlpha = on ? 1 : .45; ctx.beginPath(); ctx.arc(x, y, on ? 5 : 4, 0, 7); ctx.fill(); ctx.fillText(t.toUpperCase(), x, y - 10); ctx.globalAlpha = 1; });
       ctx.fillStyle = "#88e7da"; ctx.beginPath(); ctx.arc(px, y, 7, 0, 7); ctx.fill(); ctx.strokeStyle = col; ctx.lineWidth = 2; ctx.stroke();
     },

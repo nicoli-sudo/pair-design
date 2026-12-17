@@ -25,7 +25,7 @@
     layout: "center", words: false, transition: "wipe", y: .44, scale: .72, mobileScale: .9,
     // two tilted marquee bands that run in opposite directions as you scroll
     backdrop: function (ctx, S) {
-      var fs = S.mobile ? 46 : Math.round(S.H * .11), font = "900 " + fs + "px " + getComputedStyle(document.body).fontFamily;
+      var fs = S.mobile ? 46 : Math.round(S.H * .11), font = "900 " + fs + "px " + S.font;
       [[-.16, -.07, 1, "FLAME GRILLED \u2022 SMOKED \u2022 SHARED \u2022 ", true], [.2, .05, -1, "OISTINS \u2022 WEDNESDAY TO MONDAY \u2022 NOON TILL 10 \u2022 ", false]].forEach(function (b) {
         ctx.save(); ctx.translate(S.W / 2, S.cy + b[0] * S.H); ctx.rotate(b[1]);
         var bh = fs * 1.35, span = S.W * 1.6;

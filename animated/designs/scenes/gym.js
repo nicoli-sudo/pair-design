@@ -23,7 +23,7 @@
     layout: "center", words: false, transition: "wipe", y: .4, scale: .85,
     backdrop: function (ctx, S) {
       var w = S.chapter.word.toUpperCase(), fs = S.mobile ? S.H * .13 : S.H * .3;
-      ctx.font = "900 " + fs + "px " + getComputedStyle(document.body).fontFamily; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+      ctx.font = "900 " + fs + "px " + S.font; ctx.textBaseline = "middle"; ctx.textAlign = "left";
       var unit = ctx.measureText(w + " ").width;
       [-.36, 0, .36].forEach(function (r, i) {
         var y = S.cy + r * S.H * (S.mobile ? .55 : 1), dir = i % 2 ? -1 : 1, off = ((dir * S.p * S.W * 1.2) % unit + unit) % unit;

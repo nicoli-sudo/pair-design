@@ -33,7 +33,7 @@
     label: "Servicing, inspection and repairs",
     layout: "block", words: false, x: .36,
     // blueprint paper: fine grid, heavier major lines, a drawing border and centre marks
-    backdrop: function (ctx, S) {
+    staticBackdrop: function (ctx, S) {
       var W = S.W, h = S.H, i;
       ctx.lineWidth = 1;
       for (i = 0; i < W; i += 24) { ctx.strokeStyle = i % 120 ? "rgba(234,244,255,.05)" : "rgba(234,244,255,.12)"; ctx.beginPath(); ctx.moveTo(i + .5, 0); ctx.lineTo(i + .5, h); ctx.stroke(); }

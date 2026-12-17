@@ -39,7 +39,7 @@
     layout: "right", words: false, transition: "stripes",
     backdrop: function (ctx, S) {
       var fs = S.mobile ? S.W * .5 : S.H * .62;
-      ctx.font = "900 " + fs + "px " + getComputedStyle(document.body).fontFamily; ctx.textBaseline = "alphabetic";
+      ctx.font = "900 " + fs + "px " + S.font; ctx.textBaseline = "alphabetic";
       ctx.textAlign = S.mobile ? "right" : "left"; ctx.strokeStyle = S.ink; ctx.globalAlpha = .16; ctx.lineWidth = 2;
       ctx.strokeText("0" + (S.idx + 1), S.mobile ? S.W - 12 : S.W * .04, S.mobile ? fs * .9 + 70 : S.H * .96);
     },
