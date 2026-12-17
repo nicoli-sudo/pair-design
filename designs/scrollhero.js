@@ -90,7 +90,8 @@
     var layout = cfg.layout || "side", midY = layout === "side" || layout === "right" || layout === "card";
     var W = 0, Hh = 0, dpr = 1, target = 0, cur = 0, raf = 0, parts = [], font = "sans-serif", back = null, inView = true;
     // quality steps for slower phones: pixel density cap and how many floating pieces to draw
-    var QUALITY = [[2, 1], [1.5, .8], [1.25, .6], [1, .45]], qi = 0, lastT = 0, best = 99, slow = 0, seen = 0;
+    var nv = navigator, LOW = (nv.hardwareConcurrency && nv.hardwareConcurrency <= 4) || (nv.deviceMemory && nv.deviceMemory <= 4) || (nv.connection && nv.connection.saveData);
+    var QUALITY = [[2, 1], [1.5, .8], [1.25, .6], [1, .45]], qi = LOW ? 2 : 0, lastT = 0, best = 99, slow = 0, seen = 0;
     var lastCss = {};
     function css(el, key, prop, val) { var k = key + prop; if (lastCss[k] !== val) { lastCss[k] = val; el.style[prop] = val; } }
 

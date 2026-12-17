@@ -3,11 +3,16 @@
   "use strict";
   const root = document.documentElement;
   root.classList.add("js");
+  // Older or low-power phones and laptops get a lighter version: no glass blur, no endless motion
+  const nav = window.navigator, conn = nav.connection || {};
+  if ((nav.hardwareConcurrency && nav.hardwareConcurrency <= 4) || (nav.deviceMemory && nav.deviceMemory <= 4) || conn.saveData)
+    root.classList.add("lite");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- Navigation: scrolled state, sliding pill, mobile panel ---------- */
   const header = document.querySelector(".site-header");
-  const onScroll = () => header && header.classList.toggle("is-scrolled", window.scrollY > 8);
+  let scrolled = null;
+  const onScroll = () => { const s = window.scrollY > 8; if (header && s !== scrolled) { scrolled = s; header.classList.toggle("is-scrolled", s); } };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 

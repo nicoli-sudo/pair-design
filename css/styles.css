@@ -1173,3 +1173,11 @@ button[data-device] { min-height: 44px; }
   .swipe .card { grid-column: auto !important; }
   .versus.swipe .versus__col--win { order: -1; }
 }
+
+/* ---------- Lighter rendering for older and low-power devices (class set by main.js) ---------- */
+.lite .nav, .lite .nav-panel { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+.lite .nav { background: rgba(246, 244, 239, .97); }
+[data-theme="dark"].lite .nav { background: rgba(15, 14, 12, .97); }
+.lite .deck__stage { animation: none; }
+/* Sections far down the page are only drawn when they come near the screen */
+main > .section:not(.home-contact) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
