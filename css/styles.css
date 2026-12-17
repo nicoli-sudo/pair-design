@@ -875,6 +875,11 @@ a:has(> .mock) { text-decoration: none; display: block; }
 [data-theme="dark"] .versus__col--win li { color: #f3f0e9; }
 
 /* Every package includes */
+/* home: one short pricing strip that points to the pricing page */
+.price-strip { display: grid; gap: 1.5rem; align-items: end; }
+.price-strip .lead { margin-top: .8rem; }
+.price-strip__go { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+@media (min-width: 900px) { .price-strip { grid-template-columns: 1fr auto; } .price-strip__go { justify-content: flex-end; } }
 .included { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin-top: 1.6rem; padding: 1rem 1.25rem; border-radius: var(--r); background: var(--paper-2); }
 .included__label { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
 .included ul { display: flex; flex-wrap: wrap; gap: .5rem 1.2rem; }
