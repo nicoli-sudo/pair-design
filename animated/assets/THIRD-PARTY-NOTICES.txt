@@ -1,0 +1,51 @@
+PairDesigns website: third-party material and licences
+=======================================================
+
+All website copy, the logo, the layout code (HTML, CSS, JavaScript) and the
+build script were written for PairDesigns. The items below come from others.
+
+Fonts (self-hosted in assets/fonts, downloaded from Google Fonts)
+- Outfit, Work Sans and JetBrains Mono. All are licensed under the
+  SIL Open Font License 1.1, which allows commercial use on websites.
+  https://openfontlicense.org
+
+Icons
+- The small line icons are drawn in the style of Lucide (lucide.dev), and some
+  paths follow Lucide's shapes. Lucide is licensed under the ISC License:
+
+  ISC License
+  Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part
+  of Feather (MIT). All other copyright (c) for Lucide are held by Lucide
+  Contributors 2022.
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+  THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+  WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+  MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY
+  SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+  WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION
+  OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
+  CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+WhatsApp icon
+- The WhatsApp symbol on chat buttons is from Simple Icons (simpleicons.org),
+  CC0 1.0. The WhatsApp name and logo are trademarks of WhatsApp LLC, used
+  only to link to PairDesigns' own WhatsApp chat.
+
+Photographs in the design concepts
+- Photos in all eight design concepts are from Unsplash (unsplash.com) under the Unsplash
+  License, which allows free commercial use. The Unsplash License does not
+  cover trademarks, logos or recognisable people shown in a photo.
+  https://unsplash.com/license
+
+Layout ideas
+- A few section layouts (the floating navigation bar, the stacked preview
+  cards, the layered pricing cards) were inspired by examples on 21st.dev.
+  No code was copied: each was rewritten from scratch in plain CSS and
+  JavaScript with PairDesigns' own styles.
+
+Design concepts
+- The businesses shown on Our Work are fictional examples, not clients.
+  Their names, prices, phone numbers (555 sample numbers) and email
+  addresses (@example.com) are made up for demonstration.
