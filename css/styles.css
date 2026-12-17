@@ -1154,3 +1154,22 @@ button[data-device] { min-height: 44px; }
   .site-footer ul { gap: 0 !important; row-gap: 0 !important; }
   .site-footer li { margin: 0 !important; }
 }
+
+/* ---------- Phones: a shorter home page ---------- */
+@media (max-width: 719px) {
+  /* the templates are shown further down, so the hero is just the message and the buttons */
+  .hero .deck { display: none; }
+  .hero__grid { gap: 0; }
+  .lead--desk { display: none; }
+  .bento .mini-browser, .bento .mini-phone { display: none; }
+  .serve__list { grid-template-columns: 1fr 1fr; }
+  .serve__list li { padding: .65rem .75rem; font-size: .85rem; gap: .5rem; }
+  /* side-swipe rows instead of tall stacks */
+  .swipe { display: grid; grid-auto-flow: column; grid-template-columns: none !important; grid-auto-columns: 84%;
+           overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none;
+           margin-inline: calc(-1 * var(--gutter, 20px)); padding-inline: var(--gutter, 20px); scroll-padding-inline: var(--gutter, 20px); }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { scroll-snap-align: start; }
+  .swipe .card { grid-column: auto !important; }
+  .versus.swipe .versus__col--win { order: -1; }
+}

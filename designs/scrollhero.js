@@ -23,7 +23,7 @@
     ".sh__bar{position:absolute;left:clamp(20px,6vw,90px);bottom:clamp(20px,5vh,44px);display:flex;gap:8px}" +
     ".sh__bar i{display:block;width:34px;height:3px;border-radius:3px;background:currentColor;opacity:.25;overflow:hidden;position:relative}" +
     ".sh__bar i b{position:absolute;inset:0;background:currentColor;transform-origin:left;transform:scaleX(0)}" +
-    "@media (max-width:759px){.sh{height:calc(var(--sh-n,3) * 85vh + 100vh)}" +
+    "@media (max-width:759px){.sh{height:calc(var(--sh-n,3) * 60vh + 100vh)}" +
       ".sh__copy{top:auto;bottom:64px;right:20px;width:auto;transform:none}.sh__ch{top:auto;bottom:0;transform:none}" +
       ".sh__ch h2{font-size:clamp(28px,8.4vw,40px)}.sh__ch p{font-size:15px}.sh__word{top:13%}}" +
     // layouts: side (default), right, center, block (technical title block), card (menu card)
