@@ -1188,3 +1188,16 @@ button[data-device] { min-height: 44px; }
 .lite .deck__stage { animation: none; }
 /* Sections far down the page are only drawn when they come near the screen */
 main > .section:not(.home-contact) { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* ---------- Phones: trim the home page further ---------- */
+@media (max-width: 719px) {
+  .why-home { display: none; }                     /* the About page covers the team */
+  .home-contact .next-steps, .home-contact__intro .lead { display: none; }
+  .price-strip ~ .included { display: none; }      /* listed in full on the pricing page */
+  .serve__list { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+                 margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  .serve__list::-webkit-scrollbar { display: none; }
+  .serve__list li { flex: none; scroll-snap-align: start; }
+  .section { padding-block: clamp(2.6rem, 2rem + 3vw, 3.4rem); }
+  main > .section:not(.home-contact) { contain-intrinsic-size: auto 600px; }
+}
