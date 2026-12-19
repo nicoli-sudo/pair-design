@@ -246,7 +246,8 @@
     const pkg = params.get("package");
     if (has(el("package"), pkg)) el("package").value = pkg;
     const design = params.get("design");
-    const card = design && window.PAIR_DESIGNS && window.PAIR_DESIGNS[design];
+    // Only names the page itself lists count (not built-in object keys such as "constructor")
+    const card = design && window.PAIR_DESIGNS && Object.prototype.hasOwnProperty.call(window.PAIR_DESIGNS, design) && window.PAIR_DESIGNS[design];
     if (card) {
       if (has(el("design"), design)) el("design").value = design;
       if (has(el("business_type"), card.type)) el("business_type").value = card.type;
@@ -266,6 +267,8 @@
       email: "Enter a valid email address, like name@business.com.",
       phone: "Enter a valid phone number: digits, spaces, +, - and brackets only.",
       minlength: (f) => `Please add a little more detail (at least ${f.getAttribute("minlength")} characters).`,
+      maxlength: (f) => `Please shorten this to ${f.getAttribute("maxlength")} characters or fewer.`,
+      control: "Please remove the hidden or unusual characters from this field.",
     };
 
     const validate = (f) => {
@@ -275,6 +278,8 @@
       else if (v && f.type === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) msg = messages.email;
       else if (v && f.type === "tel" && !/^\+?[\d\s\-().]{7,20}$/.test(v)) msg = messages.phone;
       else if (v && f.hasAttribute("minlength") && v.length < Number(f.getAttribute("minlength"))) msg = messages.minlength(f);
+      else if (f.hasAttribute("maxlength") && v.length > Number(f.getAttribute("maxlength"))) msg = messages.maxlength(f);
+      else if (/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/.test(v)) msg = messages.control;
       const wrap = f.closest(".field");
       const err = wrap.querySelector(".field__error span");
       wrap.classList.toggle("has-error", Boolean(msg));
