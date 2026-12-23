@@ -30,6 +30,7 @@
   function leaf(ctx, r, c) { ctx.fillStyle = c; ctx.beginPath(); ctx.moveTo(-r, 0); ctx.quadraticCurveTo(0, -r * .8, r, 0); ctx.quadraticCurveTo(0, r * .8, -r, 0); ctx.fill(); ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(-r * .8, 0); ctx.lineTo(r * .8, 0); ctx.stroke(); }
   function anchor(i) { return function (S) { var v = view(S), it = ITEMS[i], q = proj(it.x, it.y, v); return [q[0] / S.size, q[1] / S.size]; }; }
   ScrollHero({
+    after: "#contact",
     label: "Seafood and garden produce",
     layout: "card", words: false, transition: "circle", x: .68,
     accent: "#f4c2bb",

@@ -19,6 +19,7 @@
     ctx.fillStyle = "#c9ced8"; H.ell(ctx, x, 0, rx * .2, ry * .14); ctx.fill();
   }
   ScrollHero({
+    after: "#contact",
     label: "Strength training and classes",
     layout: "center", words: false, transition: "wipe", y: .4, scale: .85,
     backdrop: function (ctx, S) {

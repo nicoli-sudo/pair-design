@@ -14,6 +14,7 @@
     ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.ellipse(-u * .7, side * u * .3, u * .22, u * .16, side * .5, Math.PI * 1.1, Math.PI * 1.6); ctx.stroke();
   }
   ScrollHero({
+    after: "#contact",
     label: "Cuts, colour and spa",
     layout: "center", words: false, transition: "circle", y: .37,
     backdrop: function (ctx, S) {

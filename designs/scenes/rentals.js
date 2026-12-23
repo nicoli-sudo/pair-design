@@ -17,6 +17,7 @@
     ctx.fillStyle = "#59636c"; ctx.beginPath(); ctx.arc(x, y, r * .14, 0, 7); ctx.fill();
   }
   ScrollHero({
+    after: "#contact",
     label: "Car rental around Barbados",
     layout: "top", words: false, progressBar: false, y: .66,
     // a little route map: airport, coast, sunset, with the car's progress along it
