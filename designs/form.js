@@ -5,8 +5,8 @@ const vehicle = form.querySelector('select')
 const output = form.querySelector('output')
 const next = document.querySelector('#useDraft')
 const site = document.querySelector('main').className
-const closed = {bar:[1], grill:[2], garage:[0], mechanic:[6,0], restaurant:[1], rentals:[], gym:[0], salon:[0,1]}
-const askFor = {gym:'Please tell us your main goal.', salon:'Please choose the service you would like.'}
+const closed = {bar:[1], grill:[2], garage:[0], mechanic:[6,0], restaurant:[1], rentals:[], gym:[0], salon:[0,1], shop:[], pharmacy:[0], supply:[0]}
+const askFor = {gym:'Please tell us your main goal.', salon:'Please choose the service you would like.', shop:'Please list what you would like to pick up.', pharmacy:'Please tell us which prescription or item you need.', supply:'Please list what you would like to pick up.'}
 const today = new Date().toLocaleDateString('sv-SE',{timeZone:'America/Barbados'})
 const dayAfter = (value,count=1)=>new Date(Date.parse(value)+count*86400000).toISOString().slice(0,10)
 const unavailable = value=>closed[site].includes(new Date(value).getUTCDay())
@@ -26,7 +26,7 @@ document.querySelector('#sample').onclick=()=>{
   customer.value='Alex Clarke'
   date.value=dayAfter(today)
   while(unavailable(date.value))date.value=dayAfter(date.value)
-  detail.value=vehicle?dayAfter(date.value,3):({garage:'Suzuki Swift, oil service',mechanic:'Toyota Aqua, battery test',gym:'Get stronger',salon:'Silk press'}[site]||'4')
+  detail.value=vehicle?dayAfter(date.value,3):({garage:'Suzuki Swift, oil service',mechanic:'Toyota Aqua, battery test',gym:'Get stronger',salon:'Silk press',shop:'Salt bread, limes and bottled water',pharmacy:'Repeat refill of my usual prescription',supply:'Braiding hair in colour 1B, three packs'}[site]||'4')
   update()
   form.requestSubmit()
 }
@@ -44,6 +44,10 @@ form.onsubmit=event=>{
     request='I’d like to book my free visit on '+pretty(date.value)+'. My main goal: '+detail.value.trim()+'.'
   }else if(site==='salon'){
     request='I’d like to book an appointment on '+pretty(date.value)+' for: '+detail.value.trim()+'.'
+  }else if(site==='shop'||site==='supply'){
+    request='I’d like to pick up an order on '+pretty(date.value)+': '+detail.value.trim()+'.'
+  }else if(site==='pharmacy'){
+    request='I’d like to collect on '+pretty(date.value)+': '+detail.value.trim()+'.'
   }else{
     request='I’d like to arrange a visit on '+pretty(date.value)+'. Vehicle and request: '+detail.value.trim()+'.'
   }

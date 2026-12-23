@@ -5,7 +5,8 @@ All website copy, the logo, the layout code (HTML, CSS, JavaScript) and the
 build script were written for PairDesigns. The items below come from others.
 
 Fonts (self-hosted in assets/fonts, downloaded from Google Fonts)
-- Outfit, Work Sans and JetBrains Mono. All are licensed under the
+- Outfit, Work Sans and JetBrains Mono, plus Shrikhand and Hanken Grotesk
+  in the beauty supply template. All are licensed under the
   SIL Open Font License 1.1, which allows commercial use on websites.
   https://openfontlicense.org
 

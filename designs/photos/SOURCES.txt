@@ -39,3 +39,65 @@ visit2.webp     https://unsplash.com/photos/a-warehouse-filled-with-lots-of-cars
 visit3.webp     https://unsplash.com/photos/complex-car-engine-with-various-mechanical-parts-and-hoses-xCLneDUHt4Q   https://unsplash.com/@nazariykovalov
 visit4.webp     https://unsplash.com/photos/beautiful-sunset-over-a-tropical-beach-with-turquoise-water-Akzu8xvZido   https://unsplash.com/@rafaelpeier
 visit5.webp     https://unsplash.com/photos/brown-wooden-tables-with-chairs-on-hardwood-flooring-GjzJFMnJZYg   https://unsplash.com/@cadop
+6.webp          https://unsplash.com/photos/grocery-store-aisle-with-stocked-shelves-ivfp_yxZuYQ   https://unsplash.com/@franki
+7.webp          https://unsplash.com/photos/a-room-filled-with-lots-of-shelves-filled-with-boxes-and-boxes-tvP6pCnq9iI   https://unsplash.com/@czapp_arpad
+detail6.webp    https://unsplash.com/photos/clear-glass-jar-lot-BvFNArgW7EQ   https://unsplash.com/@viktortalashuk
+visit6.webp     https://unsplash.com/photos/a-bunch-of-baskets-filled-with-different-types-of-fruit-4vJepwg_aB0   https://unsplash.com/@orenlbz
+detail7.webp    https://unsplash.com/photos/a-shelf-filled-with-lots-of-white-and-orange-medicine-bottles-sWdaAZ5fXU8   https://unsplash.com/@jefftrierweiler
+visit7.webp     https://unsplash.com/photos/white-and-red-labeled-bottles-0-HAIyTj7Xw   https://unsplash.com/@freestocks
+cat30.webp      https://unsplash.com/photos/refrigerated-yogurt-display-in-grocery-store-NRP0iTFLzPk   https://unsplash.com/@eduschadesoares
+cat31.webp      https://unsplash.com/photos/bread-on-brown-wooden-table-USg-3Z9T4uY   https://unsplash.com/@tunnuz
+cat32.webp      https://unsplash.com/photos/person-holding-yellow-plastic-spray-bottle-__ZMnefoI3k   https://unsplash.com/@jeshoots
+cat33.webp      https://unsplash.com/photos/a-bag-of-pills-a-stethoscope-and-a-first-aid-kit-ZyxNWi3JCto   https://unsplash.com/@kwook
+cat34.webp      https://unsplash.com/photos/brown-and-yellow-medication-tablets-DRchVK5apjw   https://unsplash.com/@leohoho
+cat35.webp      https://unsplash.com/photos/a-green-first-aid-kit-bag-inside-a-white-cabinet-t-wsT0Wdeyw   https://unsplash.com/@rhii
+cat36.webp      https://unsplash.com/photos/white-and-brown-wooden-shelves-ZUbfL_httr4   https://unsplash.com/@beban
+
+Product photos in items/ (cropped square):
+items/shop-bananas.webp        https://unsplash.com/photos/a-bunch-of-bananas-sitting-on-top-of-a-white-table-1jyRHJPkpz8   https://unsplash.com/@lovelyscape
+items/shop-limes.webp          https://unsplash.com/photos/green-lime-fruit-on-white-surface-ZyJ_KuMlesQ   https://unsplash.com/@theshuttervision
+items/shop-tomatoes.webp       https://unsplash.com/photos/a-group-of-tomatoes-sitting-on-top-of-a-white-table-ksVCLx3jJ5Y   https://unsplash.com/@lovelyscape
+items/shop-sweet-potatoes.webp https://unsplash.com/photos/brown-and-red-oval-stone-jJUuF4hqCQM   https://unsplash.com/@losefor
+items/shop-broccoli.webp       https://unsplash.com/photos/green-brocoli-QSbIs4HSNBw   https://unsplash.com/@leilaniangel
+items/shop-bread.webp          https://unsplash.com/photos/brown-bread-on-white-textile-mha2dvydACg   https://unsplash.com/@moniqa
+items/shop-eggs.webp           https://unsplash.com/photos/a-carton-of-eggs-and-a-whisk-on-a-table-eEOrqUIID3Q   https://unsplash.com/@hudsoncrafted
+items/shop-water.webp          https://unsplash.com/photos/clear-plastic-bottle-on-white-table-edBR3b2JAuA   https://unsplash.com/@charlesdeluvio
+items/shop-juice.webp          https://unsplash.com/photos/a-glass-of-orange-juice-sitting-on-a-table-xKLQT2ERpSQ   https://unsplash.com/@willyleal
+items/shop-coffee.webp         https://unsplash.com/photos/a-pile-of-coffee-beans-on-a-white-background-G4RS0NGIS8I   https://unsplash.com/@cmrcn_
+items/shop-ice-cream.webp      https://unsplash.com/photos/ice-cream-with-cherry-on-top--hM0-PSO3FY   https://unsplash.com/@sebastiancoman
+items/shop-chicken.webp        https://unsplash.com/photos/a-raw-chicken-on-a-wooden-platter-with-vegetables-Q7Hojjihiv4   https://unsplash.com/@hayleyryczek
+items/shop-fish.webp           https://unsplash.com/photos/a-group-of-fish-vo6LIPkWiWk   https://unsplash.com/@jcanty123
+items/shop-berries.webp        https://unsplash.com/photos/a-bowl-filled-with-red-berries-sitting-on-top-of-a-table-0SUbxvoBKGA   https://unsplash.com/@12tones
+items/shop-ice.webp            https://unsplash.com/photos/an-ice-cube-sitting-on-top-of-a-table-NzeJNg2SXc8   https://unsplash.com/@marylooo
+items/shop-candy.webp          https://unsplash.com/photos/colorful-round-candies-on-white-oz2sf72z8Xc   https://unsplash.com/@nicolesara
+items/shop-cookies.webp        https://unsplash.com/photos/a-close-up-of-four-chocolate-chip-cookies-4Mh3AjljekQ   https://unsplash.com/@girlwithredhat
+items/shop-popcorn.webp        https://unsplash.com/photos/a-yellow-and-white-striped-cup-filled-with-popcorn-CkgqmxCRh5g   https://unsplash.com/@personal_graphic
+items/rx-capsules.webp         https://unsplash.com/photos/a-bowl-of-nuts-ZJDsctCSkCo   https://unsplash.com/@supliful
+items/shop-toilet-roll.webp    https://unsplash.com/photos/2-white-rolled-tissue-paper-Gj6TZwUAmWk   https://unsplash.com/@roberto_sorin
+items/shop-sponges.webp        https://unsplash.com/photos/a-sponge-and-a-sponge-on-a-white-surface-3yrByIcidAc   https://unsplash.com/@ukky928
+items/shop-cleaner.webp        https://unsplash.com/photos/pink-and-white-spray-bottle-940wS2deo9k   https://unsplash.com/@parthsshah
+items/shop-hand-soap.webp      https://unsplash.com/photos/clear-and-white-spray-bottle-mPkTQZq9Ork   https://unsplash.com/@brett_jordan
+items/rx-new.webp              https://unsplash.com/photos/assorted-medication-tables-and-capsules-nss2eRzQwgw   https://unsplash.com/@freestocks
+items/rx-refill.webp           https://unsplash.com/photos/a-bottle-of-pills-next-to-a-cup-of-pills-1Moq8hAvy_M   https://unsplash.com/@rashedpaykary
+items/rx-blood-pressure.webp   https://unsplash.com/photos/blood-pressure-monitor-with-grey-cuff-i1iqQRLULlg   https://unsplash.com/@mockupgraphics
+items/rx-review.webp           https://unsplash.com/photos/stethoscope-on-blue-medical-background-g3PsF4_y7ZY   https://unsplash.com/@etactics
+items/rx-pain-relief.webp      https://unsplash.com/photos/gray-blister-pack-on-white-surface--eFPTYvfMxY   https://unsplash.com/@brett_jordan
+items/rx-thermometer.webp      https://unsplash.com/photos/white-and-yellow-thermometer-on-white-surface-iaHZUC69YHA   https://unsplash.com/@edgardo1987
+items/rx-cough-syrup.webp      https://unsplash.com/photos/a-glass-jar-filled-with-red-liquid-on-a-white-background-DnH84BR_7pw   https://unsplash.com/@pp_79
+items/rx-cold-flu.webp         https://unsplash.com/photos/a-red-white-and-blue-pill-pill-sitting-next-to-each-other-Ww_qIN5JodU   https://unsplash.com/@samsonremix17
+items/rx-masks.webp            https://unsplash.com/photos/green-and-white-plastic-pack-rUZ9OAtAq90   https://unsplash.com/@justinschwartfigure
+items/rx-multivitamin.webp     https://unsplash.com/photos/a-bunch-of-pills-sitting-on-top-of-a-table-AYJV-uVBAv4   https://unsplash.com/@supliful
+items/rx-vitamin-c.webp        https://unsplash.com/photos/white-pills-spilled-from-an-open-bottle-on-green-background-WAgSCeCGB5Y   https://unsplash.com/@pelagikus
+items/rx-vitamin-d.webp        https://unsplash.com/photos/a-glass-bowl-filled-with-yellow-glass-beads-3sX9D8ptdqs   https://unsplash.com/@karyna_panchenko
+items/rx-plasters.webp         https://unsplash.com/photos/person-with-band-aid-on-middle-finger-SwWjCbIIoFE   https://unsplash.com/@diana_pole
+items/rx-gauze.webp            https://unsplash.com/photos/a-close-up-of-a-used-bandage-on-a-black-background-pt0bdQFTWps   https://unsplash.com/@alanaprilio
+items/rx-antiseptic.webp       https://unsplash.com/photos/a-tube-of-toothpaste-on-a-white-surface-b9P4K4BLHPg   https://unsplash.com/@spexypants
+items/rx-cotton.webp           https://unsplash.com/photos/white-round-container-with-white-liquid-L0UMHuphxOs   https://unsplash.com/@kellysikkema
+items/rx-first-aid-kit.webp    https://unsplash.com/photos/a-green-first-aid-kit-bag-inside-a-white-cabinet-t-wsT0Wdeyw   https://unsplash.com/@rhii
+items/rx-toothbrush.webp       https://unsplash.com/photos/red-toothbrush-7ByfI6Fpi90   https://unsplash.com/@alexpadurariu
+items/rx-toothbrush-pack.webp  https://unsplash.com/photos/toothbrush-with-festive-toothpaste-kGJWqN5-wAI   https://unsplash.com/@declansun
+items/rx-sanitiser.webp        https://unsplash.com/photos/a-bottle-of-hand-sanitizing-gel-on-a-white-background-tAZElyZEm40   https://unsplash.com/@ngbates
+items/rx-moisturiser.webp      https://unsplash.com/photos/a-small-jar-of-cream-on-a-wooden-stand-IWuc9YiChSI   https://unsplash.com/@toakley91
+
+Beauty supply template (Crown & Coil, supply.html):
+photos/supply/*.webp  Unsplash photos (Unsplash License) chosen for the PairDesigns beauty supply sample on 2026-12-23. They show the kind of product, not real stock. Photographer pages were not recorded with that sample; credit is not required by the Unsplash License.
