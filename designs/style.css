@@ -255,3 +255,4 @@ main.gym{--shade:9 13 22}main.salon{--shade:22 36 30}
 .pd-home:hover{transform:translateY(-2px);background:#ff5a1f}
 .pd-home:focus-visible{outline:3px solid #ff5a1f;outline-offset:3px}
 @media print{.pd-home{display:none}}
+@media(max-width:620px){.hero header nav{display:contents}.hero header{align-items:center;row-gap:14px}.hero header nav button{order:3;width:100%;text-align:center}.hero header .login{order:2;margin-left:auto}.strip{flex-direction:column;align-items:flex-start;gap:4px}.strip span:last-child{text-align:left}.strip span{max-width:none}}
