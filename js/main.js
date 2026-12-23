@@ -231,7 +231,6 @@
   }
 
   /* ---------- Quote forms (contact page + home quick enquiry) ---------- */
-  const EMAIL = "pairdesigns@gmail.com";
   // WhatsApp link from the floating button (only present once a number is set in build.py)
   const waFloat = document.querySelector(".wa-float");
   const waLink = waFloat ? waFloat.getAttribute("href") : "";
@@ -350,7 +349,7 @@
           form.reset();
           showStatus("ok", `${icon.ok}<div><strong>Thank you, your enquiry has been sent.</strong> We'll reply to ${escapeHtml(email)} by email.</div>`);
         } catch (err) {
-          showStatus("error", `${icon.error}<div><strong>Sorry, your enquiry couldn't be sent.</strong> Please try again, or email us directly at <a href="mailto:${EMAIL}">${EMAIL}</a>.</div>`);
+          showStatus("error", `${icon.error}<div><strong>Sorry, your enquiry couldn't be sent.</strong> Please try again, or message us on <a href="${waLink}" target="_blank" rel="noopener">WhatsApp</a>.</div>`);
         } finally {
           btn.removeAttribute("aria-busy");
           label.textContent = original;
@@ -358,18 +357,20 @@
         return;
       }
 
-      // No form service connected yet: hand the enquiry to the visitor's email app.
+      // No form service connected yet: hand the enquiry to WhatsApp, written out and addressed to us.
       // This is honest about what happens: nothing is sent until they press Send there.
       const business = el("business_name") ? el("business_name").value.trim() : "";
-      const text = enquiryText();
-      const href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Website enquiry: ${business}`)}&body=${encodeURIComponent(text)}`;
-      window.location.href = href;
-      showStatus("warn", `${icon.warn}<div><strong>One more step: press Send in your email app.</strong> Your enquiry is written out and addressed to ${EMAIL}. It is not sent until you send that email.
-        <div class="form-status__actions"><a class="btn btn--sm" href="${href}">Open the email again</a><button class="btn btn--sm btn--ghost" type="button" data-copy>Copy my enquiry</button></div>
-        <small>No email app on this device? Copy your enquiry and paste it into an email to <a href="mailto:${EMAIL}">${EMAIL}</a> from any email account${waLink ? `, or paste it into a <a href="${waLink}" target="_blank" rel="noopener">WhatsApp message</a>` : ""}.</small></div>`);
+      const text = `Website enquiry: ${business}\n\n${enquiryText()}`;
+      const wa = (form.dataset.wa || "").replace(/\D/g, ""), phone = form.dataset.phone || "";
+      const href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
+      const win = window.open(href, "_blank", "noopener");
+      if (!win) window.location.href = href;
+      showStatus("warn", `${icon.warn}<div><strong>One more step: press Send in WhatsApp.</strong> Your enquiry is written out in a chat to ${escapeHtml(phone)}. It is not sent until you send that message.
+        <div class="form-status__actions"><a class="btn btn--sm" href="${href}" target="_blank" rel="noopener">Open WhatsApp again</a><button class="btn btn--sm btn--ghost" type="button" data-copy>Copy my enquiry</button></div>
+        <small>No WhatsApp on this device? Copy your enquiry and text it to ${escapeHtml(phone)}, or give us a call.</small></div>`);
       const copyBtn = status.querySelector("[data-copy]");
       copyBtn.addEventListener("click", async () => {
-        const full = `To: ${EMAIL}\nSubject: Website enquiry: ${business}\n\n${text}`;
+        const full = text;
         try { await navigator.clipboard.writeText(full); copyBtn.textContent = "Copied"; }
         catch (err) {
           const ta = document.createElement("textarea"); ta.value = full; ta.setAttribute("readonly", ""); ta.style.position = "absolute"; ta.style.left = "-9999px";

@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /pair-design/brand.html
+Disallow: /brand.html
 
-Sitemap: https://nicoli-sudo.github.io/pair-design/sitemap.xml
+Sitemap: https://pair-designs.com/sitemap.xml
