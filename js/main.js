@@ -363,8 +363,10 @@
       const text = `Website enquiry: ${business}\n\n${enquiryText()}`;
       const wa = (form.dataset.wa || "").replace(/\D/g, ""), phone = form.dataset.phone || "";
       const href = `https://wa.me/${wa}?text=${encodeURIComponent(text)}`;
-      const win = window.open(href, "_blank", "noopener");
-      if (!win) window.location.href = href;
+      // Open WhatsApp in a new tab. ("noopener" in the features makes window.open return null even when the tab opens,
+      // which used to send this page to WhatsApp as well, so cut the link to this page by hand instead.)
+      const win = window.open(href, "_blank");
+      if (win) win.opener = null; else window.location.href = href; // pop-up blocked: open it here
       showStatus("warn", `${icon.warn}<div><strong>One more step: press Send in WhatsApp.</strong> Your enquiry is written out in a chat to ${escapeHtml(phone)}. It is not sent until you send that message.
         <div class="form-status__actions"><a class="btn btn--sm" href="${href}" target="_blank" rel="noopener">Open WhatsApp again</a><button class="btn btn--sm btn--ghost" type="button" data-copy>Copy my enquiry</button></div>
         <small>No WhatsApp on this device? Copy your enquiry and text it to ${escapeHtml(phone)}, or give us a call.</small></div>`);

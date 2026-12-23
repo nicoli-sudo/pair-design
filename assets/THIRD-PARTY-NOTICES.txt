@@ -47,5 +47,6 @@ Layout ideas
 
 Design concepts
 - The businesses shown on Our Work are fictional examples, not clients.
-  Their names, prices, phone numbers (555 sample numbers) and email
+  Their names, prices, phone numbers (+1 (246) 123-4567, which cannot be a
+  real number because no phone exchange starts with 1) and email
   addresses (@example.com) are made up for demonstration.
