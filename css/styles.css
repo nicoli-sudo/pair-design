@@ -1201,3 +1201,7 @@ main > .section:not(.home-contact) { content-visibility: auto; contain-intrinsic
   .section { padding-block: clamp(2.6rem, 2rem + 3vw, 3.4rem); }
   main > .section:not(.home-contact) { contain-intrinsic-size: auto 600px; }
 }
+
+/* Slogan under the footer logo */
+.site-footer .footer-slogan { margin: .9rem 0 0; font-family: var(--font-head); font-weight: 600; font-size: 1.05rem; letter-spacing: -.01em; color: var(--paper); }
+.site-footer .footer-slogan + p { margin-top: .6rem; }
