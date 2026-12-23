@@ -1,0 +1,41 @@
+Sources of the photos in this folder
+
+Each photo was downloaded from Unsplash (unsplash.com) on 23 December 2026,
+from a search filtered to free photos, and is used under the Unsplash License:
+https://unsplash.com/license
+The photos were chosen to show no recognisable faces, logos or car brands.
+Each file was cropped and resized to fit its template.
+
+File            Photo page                                                          Photographer
+0.webp          https://unsplash.com/photos/a-bar-with-many-bottles-of-alcohol-CqlrInqDjvg   https://unsplash.com/@sburleson91
+1.webp          https://unsplash.com/photos/brown-and-white-chocolate-cake-y_wGdAJMdOo   https://unsplash.com/@__menglong
+2.webp          https://unsplash.com/photos/a-close-up-of-a-engine-of-a-car-8DKsb8Wkgyk   https://unsplash.com/@eprouzet
+3.webp          https://unsplash.com/photos/a-bunch-of-tools-hanging-up-on-a-wall-lDwKKjlHL2Y   https://unsplash.com/@tonchik
+4.webp          https://unsplash.com/photos/a-winding-road-beside-a-forested-hillside-with-morning-mist-x3_DeXpj4gY   https://unsplash.com/@mt_fujifilm
+5.webp          https://unsplash.com/photos/a-room-with-tables-and-chairs-e4B5AvA7Jqo   https://unsplash.com/@glenovbrankovic
+cat0.webp       https://unsplash.com/photos/clear-wine-glass-overlooking-orchard-during-daytime-aF1NPSnDQLw   https://unsplash.com/@kymellis
+cat1.webp       https://unsplash.com/photos/brown-liquid-on-clear-glass-mug-rrvAuudnAfg   https://unsplash.com/@patrickian4
+cat12.webp      https://unsplash.com/photos/car-engine-bay-VurHDpO4VYI   https://unsplash.com/@timmossholder
+cat14.webp      https://unsplash.com/photos/electric-vehicle-charging-cable-plugged-into-car-xJLsHl0hIik   https://unsplash.com/@chuttersnap
+cat16.webp      https://unsplash.com/photos/black-and-silver-round-metal-TLN3xVy3WVM   https://unsplash.com/@s_midili
+cat17.webp      https://unsplash.com/photos/the-engine-compartment-of-a-car-with-its-hood-open-aXxu0nVMGmk   https://unsplash.com/@igoorconstantino
+cat2.webp       https://unsplash.com/photos/three-colorful-cocktails-arranged-on-a-dark-reflective-surface-RQIq-yBMPAA   https://unsplash.com/@mediha32
+cat23.webp      https://unsplash.com/photos/a-glass-jar-with-a-plant-inside-WLUnyJib5OU   https://unsplash.com/@hernan_agf
+cat3.webp       https://unsplash.com/photos/bowl-of-vegetable-salads-IGfIGP5ONV0   https://unsplash.com/@annapelzer
+cat4.webp       https://unsplash.com/photos/sliced-bread-on-white-ceramic-plate-Co-T6odt0es   https://unsplash.com/@sebastiancoman
+cat5.webp       https://unsplash.com/photos/a-piece-of-chocolate-cake-with-ice-cream-and-a-cherry-on-top-7W0-y7sL1vM   https://unsplash.com/@taiscaptures
+cat6.webp       https://unsplash.com/photos/cheeseburger-with-fresh-vegetables-_qxbJUr9RqI   https://unsplash.com/@mashkov
+cat8.webp       https://unsplash.com/photos/a-car-key-with-a-remote-control-attached-to-it-0A_Yx4qwSb8   https://unsplash.com/@barryalbert24
+cat9.webp       https://unsplash.com/photos/aerial-photo-of-pine-trees-O3g3s-K3xKI   https://unsplash.com/@kees_streefkerk
+detail0.webp    https://unsplash.com/photos/a-glass-of-beer-on-a-coaster-7fYsJeMD7Hk   https://unsplash.com/@dreadspecialist
+detail1.webp    https://unsplash.com/photos/grilled-meat-on-black-metal-grill-jkP5KFVbpGg   https://unsplash.com/@zgrillsaustralia
+detail2.webp    https://unsplash.com/photos/a-group-of-wrenches-arranged-in-a-circle-iuuJC_pjLU0   https://unsplash.com/@fotograw
+detail3.webp    https://unsplash.com/photos/silver-and-black-round-device-zGdK587i32I   https://unsplash.com/@hdsfotografie95
+detail4.webp    https://unsplash.com/photos/close-up-of-a-vintage-car-dashboard-with-gauges-77C6n3Rkmu4   https://unsplash.com/@shootingtyre
+detail5.webp    https://unsplash.com/photos/a-table-is-set-with-wine-glasses-and-plates-of-food-JDjarj_oSyo   https://unsplash.com/@kamillaisalieva
+visit0.webp     https://unsplash.com/photos/clear-drinking-glass-with-orange-liquid-on-brown-wooden-table-Z40sav8IYqQ   https://unsplash.com/@movisuals
+visit1.webp     https://unsplash.com/photos/a-plate-of-food-DaoR6xF7evI   https://unsplash.com/@moisem
+visit2.webp     https://unsplash.com/photos/a-warehouse-filled-with-lots-of-cars-and-trucks-5M-72czGFl4   https://unsplash.com/@mtonuk
+visit3.webp     https://unsplash.com/photos/complex-car-engine-with-various-mechanical-parts-and-hoses-xCLneDUHt4Q   https://unsplash.com/@nazariykovalov
+visit4.webp     https://unsplash.com/photos/beautiful-sunset-over-a-tropical-beach-with-turquoise-water-Akzu8xvZido   https://unsplash.com/@rafaelpeier
+visit5.webp     https://unsplash.com/photos/brown-wooden-tables-with-chairs-on-hardwood-flooring-GjzJFMnJZYg   https://unsplash.com/@cadop

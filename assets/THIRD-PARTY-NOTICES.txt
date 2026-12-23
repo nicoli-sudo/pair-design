@@ -38,6 +38,8 @@ Photographs in the design concepts
   License, which allows free commercial use. The Unsplash License does not
   cover trademarks, logos or recognisable people shown in a photo.
   https://unsplash.com/license
+- The photo files stored with the concepts are listed, each with its Unsplash
+  page and photographer, in designs/photos/SOURCES.txt.
 
 Layout ideas
 - A few section layouts (the floating navigation bar, the stacked preview
