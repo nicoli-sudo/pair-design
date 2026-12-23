@@ -170,6 +170,12 @@
         ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(ax + side * S.size * .18, ey); ctx.lineTo(ex, ey); ctx.stroke();
         ctx.textAlign = side > 0 ? "left" : "right"; ctx.textBaseline = "bottom";
         var fs = mob ? 12 : 14; ctx.font = "800 " + (fs + 6) + "px " + font;
+        // a panel in the background colour behind the words, so they stay readable when they sit over the artwork
+        var tw = ctx.measureText(co.value).width; ctx.font = "600 " + fs + "px " + font; tw = Math.max(tw, ctx.measureText(co.label).width);
+        var bx = side > 0 ? ex + side * 6 - 8 : ex + side * 6 - tw - 8, by = ey - fs - 14, bw = tw + 16, bh = fs * 2 + 24;
+        ctx.save(); ctx.globalAlpha = v * .92; ctx.fillStyle = tr ? ch.bg : mixHex(ch.bg, nx.bg, m); ctx.beginPath();
+        if (ctx.roundRect) ctx.roundRect(bx, by, bw, bh, 8); else ctx.rect(bx, by, bw, bh); ctx.fill(); ctx.restore();
+        ctx.font = "800 " + (fs + 6) + "px " + font;
         ctx.fillText(co.value, ex + side * 6, ey - 4);
         ctx.font = "600 " + fs + "px " + font; ctx.textBaseline = "top"; ctx.globalAlpha = v * .8;
         ctx.fillText(co.label, ex + side * 6, ey + 5);
