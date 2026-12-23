@@ -150,6 +150,7 @@
           var ang = q.a + p * q.spin * 3.2, R = S.size * orb * q.rf;
           var x = S.cx + Math.cos(ang) * R * 1.25, y = S.cy + Math.sin(ang) * R * .72 + Math.sin(p * 6 + q.ph * 6) * S.size * .05;
           if (!mob && layout === "right" && x > W * .56) return; // keep the copy side clear
+          if (!mob && layout === "side" && x < W * .44) return;
           var sc = (1 + q.z * .35) * q.s;
           ctx.save(); ctx.translate(x, y); ctx.rotate(ang * 2 + q.spin * p * 8); ctx.globalAlpha = q.z < 0 ? .7 : 1;
           cfg.particle(ctx, q.k, S.size * .16 * sc, S, H); ctx.restore();

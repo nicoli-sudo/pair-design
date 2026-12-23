@@ -60,7 +60,6 @@
     ],
     particles: { count: 12, kinds: ["sq", "dot", "sq"], seed: 4 },
     orbit: [2.6, 1.9, 1.7, 3.2],
-    callouts: LAYERS.map(function (name, i) { return { chapter: 1, value: name, label: ["Pages and layout", "Colour and type", "Your words and photos", "Tested on every screen"][i], at: corner(i), dy: -.08 }; }),
     still: .9,
     particle: function (ctx, k, r, S) {
       ctx.fillStyle = S.idx === 1 ? "#15130f" : "#ff5f2e";
